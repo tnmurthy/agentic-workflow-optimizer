@@ -23,8 +23,8 @@ import RunTrace from './components/RunTrace';
 import PresentationDeck from './components/PresentationDeck';
 import BenchmarkMode from './components/BenchmarkMode';
 import ScenarioBuilder from './components/ScenarioBuilder';
-import { Toaster } from 'react-hot-toast';
-import { defaultPricing } from './data/workflowData';
+import { Toaster, toast } from 'react-hot-toast';
+import { defaultPricing, monolithicTokens } from './data/workflowData';
 import { llmProviders as staticFallbackProviders } from './data/llmProviders';
 import { fetchLatestPricing } from './utils/pricingApi';
 
@@ -935,7 +935,22 @@ function App() {
                                 setMonoError={setMonoError}
                                 setAgenticError={setAgenticError}
                             />
-                            <ScenarioBuilder />
+                            <ScenarioBuilder
+                                onApplyScenario={(customAgents, name) => {
+                                    const agenticTokens = customAgents.reduce((s, a) => s + Number(a.tokens || 0), 0);
+                                    setTokenAnalysis({
+                                        monolithicTokens,
+                                        agenticTokens,
+                                        agenticBreakdown: customAgents.map((a) => ({
+                                            id: a.id,
+                                            name: a.name,
+                                            actualTokens: Number(a.tokens || 0),
+                                            color: a.color,
+                                        })),
+                                    });
+                                    toast.success(`Synced "${name}" (${agenticTokens} tok) to Token Sankey`);
+                                }}
+                            />
                         </div>
                     )}
 
