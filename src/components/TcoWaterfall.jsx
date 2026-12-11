@@ -28,13 +28,14 @@ const Header = styled.div`
 
     h3 {
         margin: 0;
-        font-size: 1.05rem;
+        font-size: 1rem;
+        font-weight: 700;
         color: var(--text-primary);
     }
 
     p {
         margin: 0.15rem 0 0 0;
-        font-size: 0.8rem;
+        font-size: 0.78rem;
         color: var(--text-secondary);
     }
 `;
@@ -47,6 +48,11 @@ const SvgWrap = styled.div`
     flex: 1;
     display: flex;
     align-items: center;
+
+    svg {
+        width: 100%;
+        max-height: 295px;
+    }
 `;
 
 const DetailBanner = styled.div`
@@ -248,7 +254,7 @@ const TcoWaterfall = ({
                                     y={yTop - 6}
                                     textAnchor="middle"
                                     fill="#F3F4F6"
-                                    fontSize="9.5"
+                                    fontSize="11"
                                     fontWeight="700"
                                 >
                                     {formatCompactCurrency(s.delta)}
@@ -258,17 +264,17 @@ const TcoWaterfall = ({
                                     y={chartBottom + 16}
                                     textAnchor="middle"
                                     fill="#F3F4F6"
-                                    fontSize="9.5"
+                                    fontSize="11"
                                     fontWeight="700"
                                 >
                                     {s.label}
                                 </text>
                                 <text
                                     x={x + colWidth / 2}
-                                    y={chartBottom + 29}
+                                    y={chartBottom + 30}
                                     textAnchor="middle"
                                     fill="#A7B3C6"
-                                    fontSize="8.5"
+                                    fontSize="10"
                                 >
                                     {s.sub}
                                 </text>

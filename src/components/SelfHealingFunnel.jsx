@@ -89,15 +89,15 @@ const SelfHealingFunnel = ({
         },
     ];
 
-    const centerX = 310;
-    const maxBarW = 540;
+    const centerX = 200;
+    const maxBarW = 350;
     const rowH = 44;
     const rowGap = 16;
 
     return (
         <Card className="animate-fadeIn">
             <Header>
-                <ShieldCheck size={22} style={{ color: 'var(--accent-success)' }} />
+                <ShieldCheck size={20} style={{ color: 'var(--accent-success)' }} />
                 <div>
                     <h3>Cache &amp; Self-Healing Pipeline Funnel</h3>
                     <p>Stage-by-stage traffic resolution from semantic cache short-circuit to automated schema repair</p>
@@ -105,10 +105,10 @@ const SelfHealingFunnel = ({
             </Header>
 
             <SvgWrap>
-                <svg viewBox="0 0 820 264" width="100%" role="img" aria-label="Cache and Self-Healing Pipeline Funnel">
+                <svg viewBox="0 0 660 264" width="100%" role="img" aria-label="Cache and Self-Healing Pipeline Funnel">
                     {stages.map((st, idx) => {
                         const y = 18 + idx * (rowH + rowGap);
-                        const w = Math.max(24, (st.pct / 100) * maxBarW);
+                        const w = Math.max(28, (st.pct / 100) * maxBarW);
                         const x = centerX - w / 2;
 
                         return (
@@ -129,26 +129,26 @@ const SelfHealingFunnel = ({
                                     y={y + 18}
                                     textAnchor="middle"
                                     fill="#F3F4F6"
-                                    fontSize="11.5"
+                                    fontSize="12.5"
                                     fontWeight="700"
                                 >
                                     {st.name}
                                 </text>
                                 <text
                                     x={centerX}
-                                    y={y + 34}
+                                    y={y + 35}
                                     textAnchor="middle"
                                     fill="#C4B5FD"
-                                    fontSize="10.5"
+                                    fontSize="11.5"
                                     fontWeight="600"
                                 >
                                     {formatNumber(st.count)} reqs/mo
                                 </text>
                                 <text
-                                    x="598"
+                                    x="392"
                                     y={y + 26}
                                     fill="#A7B3C6"
-                                    fontSize="10.5"
+                                    fontSize="11.5"
                                     fontWeight="500"
                                 >
                                     {st.note}

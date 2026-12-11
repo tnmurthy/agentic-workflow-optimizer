@@ -29,13 +29,14 @@ const Header = styled.div`
 
     h3 {
         margin: 0;
-        font-size: 1.05rem;
+        font-size: 1rem;
+        font-weight: 700;
         color: var(--text-primary);
     }
 
     p {
         margin: 0.15rem 0 0 0;
-        font-size: 0.8rem;
+        font-size: 0.78rem;
         color: var(--text-secondary);
     }
 `;
@@ -50,6 +51,11 @@ const SvgWrap = styled.div`
     display: flex;
     align-items: center;
     justify-content: center;
+
+    svg {
+        width: 100%;
+        max-height: 295px;
+    }
 `;
 
 const DetailBanner = styled.div`
@@ -209,13 +215,13 @@ const AgenticFlywheel = ({
                         stroke="rgba(129, 140, 248, 0.45)"
                         strokeWidth="1.5"
                     />
-                    <text x={cx} y={cy - 8} textAnchor="middle" fill="#A7B3C6" fontSize="9.5" fontWeight="700">
+                    <text x={cx} y={cy - 10} textAnchor="middle" fill="#A7B3C6" fontSize="11" fontWeight="700">
                         NET VALUE
                     </text>
-                    <text x={cx} y={cy + 10} textAnchor="middle" fill="#10B981" fontSize="13" fontWeight="800">
+                    <text x={cx} y={cy + 9} textAnchor="middle" fill="#10B981" fontSize="14" fontWeight="800">
                         {formatCurrency(annualNetSavings)}
                     </text>
-                    <text x={cx} y={cy + 24} textAnchor="middle" fill="#A7B3C6" fontSize="9">
+                    <text x={cx} y={cy + 25} textAnchor="middle" fill="#A7B3C6" fontSize="11">
                         per year
                     </text>
 
@@ -230,10 +236,10 @@ const AgenticFlywheel = ({
                                 onClick={() => setActiveIdx(node.index)}
                             >
                                 <rect
-                                    x={node.x - 56}
-                                    y={node.y - 23}
-                                    width="112"
-                                    height="46"
+                                    x={node.x - 62}
+                                    y={node.y - 24}
+                                    width="124"
+                                    height="48"
                                     rx="10"
                                     fill={isActive ? 'rgba(30, 27, 66, 0.98)' : 'rgba(18, 16, 38, 0.92)'}
                                     stroke={node.color}
@@ -244,17 +250,17 @@ const AgenticFlywheel = ({
                                     y={node.y - 4}
                                     textAnchor="middle"
                                     fill="#F3F4F6"
-                                    fontSize="10.5"
+                                    fontSize="11.5"
                                     fontWeight="700"
                                 >
                                     {node.title}
                                 </text>
                                 <text
                                     x={node.x}
-                                    y={node.y + 12}
+                                    y={node.y + 13}
                                     textAnchor="middle"
                                     fill={node.color}
-                                    fontSize="10.5"
+                                    fontSize="11.5"
                                     fontWeight="800"
                                 >
                                     {node.metric}

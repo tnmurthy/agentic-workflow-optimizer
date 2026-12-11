@@ -260,7 +260,8 @@ const ProjectionCharts = ({
                 labels: {
                     color: '#A7B3C6',
                     font: {
-                        size: 11,
+                        size: 12,
+                        weight: '600',
                     },
                 },
             },
@@ -271,6 +272,8 @@ const ProjectionCharts = ({
                 borderColor: 'rgba(129, 140, 248, 0.4)',
                 borderWidth: 1,
                 padding: 10,
+                titleFont: { size: 12 },
+                bodyFont: { size: 11 },
                 callbacks: {
                     label: function (context) {
                         return 'Net Position: ' + formatCurrency(context.parsed.y);
@@ -286,7 +289,8 @@ const ProjectionCharts = ({
                 ticks: {
                     color: '#A7B3C6',
                     font: {
-                        size: 10,
+                        size: 11,
+                        weight: '500',
                     },
                     callback: function (value) {
                         if (value >= 1000000) return '$' + (value / 1000000).toFixed(1) + 'M';
@@ -308,7 +312,8 @@ const ProjectionCharts = ({
                 ticks: {
                     color: '#A7B3C6',
                     font: {
-                        size: 10,
+                        size: 11,
+                        weight: '500',
                     },
                 },
             },
@@ -322,14 +327,14 @@ const ProjectionCharts = ({
                     <div className="flex items-center gap-sm">
                         <LineChartIcon size={18} style={{ color: 'var(--accent-primary)' }} />
                         <div>
-                            <h3 style={{ fontSize: '1.05rem', marginBottom: 0 }}>5-Year J-Curve ROI</h3>
-                            <p style={{ fontSize: '0.78rem', margin: 0 }}>Cumulative net value (CapEx &amp; OpEx included)</p>
+                            <h3 style={{ fontSize: '1rem', fontWeight: 700, marginBottom: 0 }}>5-Year J-Curve ROI</h3>
+                            <p style={{ fontSize: '0.78rem', margin: 0, color: 'var(--text-secondary)' }}>Cumulative net value (CapEx &amp; OpEx included)</p>
                         </div>
                     </div>
                 </div>
 
                 <div className="card-body" style={{ padding: 0, flex: 1, display: 'flex', alignItems: 'center' }}>
-                    <ChartContainer style={{ height: '275px', width: '100%' }}>
+                    <ChartContainer style={{ height: '295px', width: '100%' }}>
                         <Line data={multiYearChartData} options={lineChartOptions} />
                     </ChartContainer>
                 </div>

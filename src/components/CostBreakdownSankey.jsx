@@ -20,19 +20,20 @@ const Card = styled.div`
 const Header = styled.div`
     display: flex;
     align-items: center;
-    gap: var(--spacing-sm);
-    margin-bottom: 0.6rem;
+    gap: 0.6rem;
+    margin-bottom: 0.55rem;
 
     h3 {
         margin: 0;
         color: var(--text-primary);
-        font-size: 1.08rem;
+        font-size: 1rem;
+        font-weight: 700;
     }
 
     p {
         margin: 0.15rem 0 0 0;
         color: var(--text-secondary);
-        font-size: 0.8rem;
+        font-size: 0.78rem;
     }
 `;
 
@@ -56,13 +57,13 @@ const InfoBox = styled.div`
 const StatsRow = styled.div`
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
-    gap: var(--spacing-md);
-    margin-top: var(--spacing-md);
+    gap: 0.6rem;
+    margin-top: 0.65rem;
 `;
 
 const StatCard = styled.div`
     background: ${(props) => props.$bgColor || 'var(--bg-tertiary)'};
-    padding: var(--spacing-md);
+    padding: 0.55rem 0.75rem;
     border-radius: var(--radius-md);
     border: 1px solid var(--glass-border);
     text-align: center;
@@ -72,20 +73,22 @@ const StatCard = styled.div`
         color: var(--text-secondary);
         text-transform: uppercase;
         letter-spacing: 0.5px;
-        margin-bottom: 0.35rem;
+        margin-bottom: 0.25rem;
+        font-weight: 700;
     }
 
     .value {
-        font-size: 1.45rem;
-        font-weight: 700;
+        font-size: 1.28rem;
+        font-weight: 800;
         color: ${(props) => props.$color || 'var(--text-primary)'};
         margin: 0;
+        font-variant-numeric: tabular-nums;
     }
 
     .subtext {
-        font-size: 0.78rem;
+        font-size: 0.72rem;
         color: var(--text-secondary);
-        margin-top: 0.2rem;
+        margin-top: 0.15rem;
     }
 `;
 

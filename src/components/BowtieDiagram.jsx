@@ -13,25 +13,26 @@ const Card = styled.div`
     background: var(--bg-card);
     border: 1px solid var(--glass-border);
     border-radius: var(--radius-lg);
-    padding: var(--spacing-lg);
+    padding: var(--spacing-md);
     box-shadow: var(--shadow-md);
 `;
 
 const Header = styled.div`
     display: flex;
     align-items: center;
-    gap: 0.65rem;
-    margin-bottom: var(--spacing-md);
+    gap: 0.6rem;
+    margin-bottom: var(--spacing-sm);
 
     h3 {
         margin: 0;
-        font-size: 1.2rem;
+        font-size: 1rem;
+        font-weight: 700;
         color: var(--text-primary);
     }
 
     p {
-        margin: 0.2rem 0 0 0;
-        font-size: 0.88rem;
+        margin: 0.15rem 0 0 0;
+        font-size: 0.78rem;
         color: var(--text-secondary);
     }
 `;
@@ -40,7 +41,7 @@ const SvgWrap = styled.div`
     background: rgba(13, 11, 31, 0.45);
     border: 1px solid var(--glass-border);
     border-radius: var(--radius-md);
-    padding: 0.5rem;
+    padding: 0.4rem;
 `;
 
 const CaptionRow = styled.div`
@@ -49,7 +50,7 @@ const CaptionRow = styled.div`
     justify-content: space-between;
     flex-wrap: wrap;
     gap: 0.5rem;
-    font-size: 0.8rem;
+    font-size: 0.78rem;
     color: var(--text-secondary);
 
     strong {
@@ -101,13 +102,13 @@ const BowtieDiagram = ({
         { label: 'Capacity Reclaimed', val: `${formatNumber(laborObj.hoursSaved)} hrs/mo`, y: 250 },
     ];
 
-    const knotX = 410;
+    const knotX = 480;
     const knotY = 154;
 
     return (
         <Card className="animate-fadeIn">
             <Header>
-                <GitMerge size={24} style={{ color: 'var(--accent-secondary)' }} />
+                <GitMerge size={20} style={{ color: 'var(--accent-secondary)' }} />
                 <div>
                     <h3>Legacy-to-Agentic Bowtie Architecture</h3>
                     <p>How orchestration controls compress monolithic cost &amp; risk into scalable operational leverage</p>
@@ -115,7 +116,7 @@ const BowtieDiagram = ({
             </Header>
 
             <SvgWrap>
-                <svg viewBox="0 0 820 308" width="100%" role="img" aria-label="Legacy to Agentic Bowtie Diagram">
+                <svg viewBox="0 0 960 308" width="100%" role="img" aria-label="Legacy to Agentic Bowtie Diagram">
                     <defs>
                         <linearGradient id="bowtie-left" x1="0" y1="0" x2="1" y2="0">
                             <stop offset="0%" stopColor="#EF4444" stopOpacity="0.45" />
@@ -128,19 +129,19 @@ const BowtieDiagram = ({
                     </defs>
 
                     {/* Column headers */}
-                    <text x="108" y="20" textAnchor="middle" fill="#FCA5A5" fontSize="11" fontWeight="800" letterSpacing="1">
+                    <text x="123" y="20" textAnchor="middle" fill="#FCA5A5" fontSize="11" fontWeight="800" letterSpacing="0.8">
                         LEGACY MONOLITHIC DRIVERS
                     </text>
-                    <text x={knotX} y="20" textAnchor="middle" fill="#C4B5FD" fontSize="11" fontWeight="800" letterSpacing="1">
+                    <text x={knotX} y="20" textAnchor="middle" fill="#C4B5FD" fontSize="11" fontWeight="800" letterSpacing="0.8">
                         AGENTIC CONTROL KNOT
                     </text>
-                    <text x="712" y="20" textAnchor="middle" fill="#6EE7B7" fontSize="11" fontWeight="800" letterSpacing="1">
+                    <text x="837" y="20" textAnchor="middle" fill="#6EE7B7" fontSize="11" fontWeight="800" letterSpacing="0.8">
                         OPTIMIZED OUTCOMES
                     </text>
 
                     {/* Bowtie converging left wing */}
                     <polygon
-                        points={`198,44 ${knotX - 64},${knotY - 22} ${knotX - 64},${knotY + 22} 198,266`}
+                        points={`228,44 ${knotX - 78},${knotY - 22} ${knotX - 78},${knotY + 22} 228,266`}
                         fill="url(#bowtie-left)"
                         opacity={hoveredSide === 'right' ? 0.35 : 0.85}
                         onMouseEnter={() => setHoveredSide('left')}
@@ -149,7 +150,7 @@ const BowtieDiagram = ({
 
                     {/* Bowtie expanding right wing */}
                     <polygon
-                        points={`${knotX + 64},${knotY - 22} 622,44 622,266 ${knotX + 64},${knotY + 22}`}
+                        points={`${knotX + 78},${knotY - 22} 732,44 732,266 ${knotX + 78},${knotY + 22}`}
                         fill="url(#bowtie-right)"
                         opacity={hoveredSide === 'left' ? 0.35 : 0.85}
                         onMouseEnter={() => setHoveredSide('right')}
@@ -160,26 +161,26 @@ const BowtieDiagram = ({
                     {leftDrivers.map((d, i) => (
                         <g key={`l-${i}`}>
                             <path
-                                d={`M 198 ${d.y} C 285 ${d.y}, 300 ${knotY}, ${knotX - 66} ${knotY}`}
+                                d={`M 228 ${d.y} C 330 ${d.y}, 350 ${knotY}, ${knotX - 78} ${knotY}`}
                                 fill="none"
                                 stroke="#EF4444"
                                 strokeOpacity="0.65"
                                 strokeWidth="2"
                             />
                             <rect
-                                x="16"
-                                y={d.y - 21}
-                                width="182"
-                                height="42"
+                                x="18"
+                                y={d.y - 22}
+                                width="210"
+                                height="44"
                                 rx="8"
                                 fill="rgba(22, 19, 48, 0.92)"
                                 stroke="rgba(239, 68, 68, 0.55)"
                                 strokeWidth="1.2"
                             />
-                            <text x="26" y={d.y - 3} fill="#F3F4F6" fontSize="11" fontWeight="700">
+                            <text x="30" y={d.y - 3} fill="#F3F4F6" fontSize="12" fontWeight="700">
                                 {d.label}
                             </text>
-                            <text x="26" y={d.y + 13} fill="#FCA5A5" fontSize="10.5" fontWeight="700">
+                            <text x="30" y={d.y + 14} fill="#FCA5A5" fontSize="11" fontWeight="700">
                                 {d.val}
                             </text>
                         </g>
@@ -189,26 +190,26 @@ const BowtieDiagram = ({
                     {rightOutcomes.map((o, i) => (
                         <g key={`r-${i}`}>
                             <path
-                                d={`M ${knotX + 66} ${knotY} C 520 ${knotY}, 535 ${o.y}, 622 ${o.y}`}
+                                d={`M ${knotX + 78} ${knotY} C 610 ${knotY}, 630 ${o.y}, 732 ${o.y}`}
                                 fill="none"
                                 stroke="#10B981"
                                 strokeOpacity="0.7"
                                 strokeWidth="2"
                             />
                             <rect
-                                x="622"
-                                y={o.y - 21}
-                                width="182"
-                                height="42"
+                                x="732"
+                                y={o.y - 22}
+                                width="210"
+                                height="44"
                                 rx="8"
                                 fill="rgba(22, 19, 48, 0.92)"
                                 stroke="rgba(16, 185, 129, 0.55)"
                                 strokeWidth="1.2"
                             />
-                            <text x="632" y={o.y - 3} fill="#F3F4F6" fontSize="11" fontWeight="700">
+                            <text x="744" y={o.y - 3} fill="#F3F4F6" fontSize="12" fontWeight="700">
                                 {o.label}
                             </text>
-                            <text x="632" y={o.y + 13} fill="#6EE7B7" fontSize="10.5" fontWeight="700">
+                            <text x="744" y={o.y + 14} fill="#6EE7B7" fontSize="11" fontWeight="700">
                                 {o.val}
                             </text>
                         </g>
@@ -216,28 +217,28 @@ const BowtieDiagram = ({
 
                     {/* Central Orchestration Knot */}
                     <rect
-                        x={knotX - 66}
-                        y={knotY - 58}
-                        width="132"
-                        height="116"
+                        x={knotX - 78}
+                        y={knotY - 60}
+                        width="156"
+                        height="120"
                         rx="14"
                         fill="rgba(24, 20, 56, 0.98)"
                         stroke="#818CF8"
                         strokeWidth="2.2"
                     />
-                    <text x={knotX} y={knotY - 34} textAnchor="middle" fill="#818CF8" fontSize="10" fontWeight="800">
+                    <text x={knotX} y={knotY - 35} textAnchor="middle" fill="#818CF8" fontSize="11" fontWeight="800">
                         CONTROL LAYER
                     </text>
-                    <text x={knotX} y={knotY - 14} textAnchor="middle" fill="#F3F4F6" fontSize="10.5" fontWeight="700">
+                    <text x={knotX} y={knotY - 14} textAnchor="middle" fill="#F3F4F6" fontSize="12" fontWeight="700">
                         1. 5-Agent Chunking
                     </text>
-                    <text x={knotX} y={knotY + 3} textAnchor="middle" fill="#F3F4F6" fontSize="10.5" fontWeight="700">
+                    <text x={knotX} y={knotY + 4} textAnchor="middle" fill="#F3F4F6" fontSize="12" fontWeight="700">
                         2. {cacheHitRate}% Cache Hit
                     </text>
-                    <text x={knotX} y={knotY + 20} textAnchor="middle" fill="#F3F4F6" fontSize="10.5" fontWeight="700">
+                    <text x={knotX} y={knotY + 22} textAnchor="middle" fill="#F3F4F6" fontSize="12" fontWeight="700">
                         3. Schema Auto-Repair
                     </text>
-                    <text x={knotX} y={knotY + 40} textAnchor="middle" fill="#10B981" fontSize="11" fontWeight="800">
+                    <text x={knotX} y={knotY + 44} textAnchor="middle" fill="#10B981" fontSize="12" fontWeight="800">
                         +{formatCurrency(monthlyGrossSavings)}/mo
                     </text>
                 </svg>

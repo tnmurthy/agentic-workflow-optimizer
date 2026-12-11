@@ -13,6 +13,7 @@ const ChartWrapper = styled.div`
 
 const StyledSvg = styled.svg`
     width: 100%;
+    max-height: 310px;
     height: auto;
     display: block;
     user-select: none;
@@ -46,10 +47,10 @@ const TooltipBox = styled.div`
     }
 `;
 
-const VIEWBOX_WIDTH = 820;
+const VIEWBOX_WIDTH = 960;
 const NODE_WIDTH = 14;
 const PADDING_X = 24;
-const PADDING_Y = 26;
+const PADDING_Y = 24;
 const NODE_GAP = 18;
 const MIN_NODE_HEIGHT = 20;
 
@@ -348,7 +349,7 @@ const SankeyChart = ({
                                         y={centerY + 11}
                                         textAnchor={textAnchor}
                                         fill="#A7B3C6"
-                                        fontSize="10.5"
+                                        fontSize="11"
                                         fontWeight="500"
                                         fontFamily="Inter, system-ui, sans-serif"
                                         style={{
