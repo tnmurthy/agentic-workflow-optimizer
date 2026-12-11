@@ -6,14 +6,14 @@ import { monolithicTokens, agenticTotalTokens, defaultPricing } from '../data/wo
 import { calculateCostWithEngine, calculateLaborSavings, formatCurrency } from '../utils/calculations';
 
 const Container = styled.div`
-    margin: var(--spacing-md) 0;
+    margin: 0;
 `;
 
 const Card = styled.div`
     background: var(--bg-card);
     border: 1px solid var(--glass-border);
     border-radius: var(--radius-lg);
-    padding: var(--spacing-lg);
+    padding: var(--spacing-md);
     box-shadow: var(--shadow-md);
 `;
 
@@ -21,18 +21,18 @@ const Header = styled.div`
     display: flex;
     align-items: center;
     gap: var(--spacing-sm);
-    margin-bottom: var(--spacing-md);
+    margin-bottom: 0.6rem;
 
     h3 {
         margin: 0;
         color: var(--text-primary);
-        font-size: 1.2rem;
+        font-size: 1.08rem;
     }
 
     p {
-        margin: 0.25rem 0 0 0;
+        margin: 0.15rem 0 0 0;
         color: var(--text-secondary);
-        font-size: 0.88rem;
+        font-size: 0.8rem;
     }
 `;
 
@@ -291,18 +291,10 @@ const CostBreakdownSankey = ({
                     </div>
                 </Header>
 
-                <InfoBox>
-                    <Info size={16} style={{ color: 'var(--accent-success)', flexShrink: 0, marginTop: '2px' }} />
-                    <p>
-                        Tracks how monthly LLM token spend and manual error-audit labor shift into
-                        compressed agentic spend and hard savings as you adjust ROI levers.
-                    </p>
-                </InfoBox>
-
                 <SankeyChart
                     nodes={nodes}
                     links={links}
-                    height={360}
+                    height={285}
                     formatValue={(val) => `${formatCurrency(val)}${metrics.unitSuffix}`}
                     ariaLabel="Cost and savings breakdown Sankey diagram"
                 />

@@ -315,19 +315,19 @@ const ProjectionCharts = ({
 
     if (compact) {
         return (
-            <div className="card animate-fadeIn" style={{ padding: '0.75rem var(--spacing-sm)', marginBottom: 0 }}>
-                <div className="card-header" style={{ paddingBottom: '0.4rem', marginBottom: '0.6rem', borderBottom: '1px solid var(--glass-border)' }}>
+            <div className="card animate-fadeIn" style={{ padding: 'var(--spacing-md)', marginBottom: 0, height: '100%', display: 'flex', flexDirection: 'column' }}>
+                <div className="card-header" style={{ paddingBottom: '0.4rem', marginBottom: '0.5rem', borderBottom: '1px solid var(--glass-border)' }}>
                     <div className="flex items-center gap-sm">
                         <LineChartIcon size={18} style={{ color: 'var(--accent-primary)' }} />
                         <div>
-                            <h2 style={{ fontSize: '0.95rem', marginBottom: 0 }}>5-Year J-Curve ROI Projection</h2>
-                            <p style={{ fontSize: '0.75rem', margin: 0 }}>Cumulative Net Value factoring in setup CapEx & monthly maintenance OpEx</p>
+                            <h3 style={{ fontSize: '1.05rem', marginBottom: 0 }}>5-Year J-Curve ROI</h3>
+                            <p style={{ fontSize: '0.78rem', margin: 0 }}>Cumulative net value (CapEx &amp; OpEx included)</p>
                         </div>
                     </div>
                 </div>
 
-                <div className="card-body" style={{ padding: 0 }}>
-                    <ChartContainer style={{ height: '220px' }}>
+                <div className="card-body" style={{ padding: 0, flex: 1, display: 'flex', alignItems: 'center' }}>
+                    <ChartContainer style={{ height: '275px', width: '100%' }}>
                         <Line data={multiYearChartData} options={lineChartOptions} />
                     </ChartContainer>
                 </div>

@@ -296,62 +296,45 @@ const ExecDashboard = ({
     ];
 
     if (compact) {
+        const compactSubs = [
+            `Net of ${formatCurrency(monthlyMaintenanceOpEx * 12)}/yr OpEx`,
+            `10% discount · 5-yr horizon`,
+            `${formatCurrency(implCost)} CapEx recovery`,
+            `${formatNumber(monolithicTokens)} → ${formatNumber(agenticTotalTokens)} tok`,
+            `${monoError}% → ${agenticError}% fault rate`,
+            `QA audit hours freed/yr`,
+        ];
+
         return (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem', margin: 0 }}>
-                {/* Presentation Pitch Banner */}
-                <PitchBanner style={{ padding: '0.4rem 0.75rem', marginBottom: 0, borderRadius: 'var(--radius-md)', gap: '1rem' }}>
-                    <PitchBannerText>
-                        <h3 style={{ fontSize: '0.88rem', marginBottom: '0.1rem', color: 'white' }}>Steering Committee Slideshow</h3>
-                        <p style={{ fontSize: '0.72rem', color: 'rgba(255,255,255,0.85)', margin: 0 }}>Open board-ready advisory briefing detailing the economic return of agentic orchestration.</p>
-                    </PitchBannerText>
-                    <PitchBtn onClick={onEnterPresentation} style={{ padding: '0.35rem 0.75rem', fontSize: '0.75rem', gap: '0.3rem', borderRadius: 'var(--radius-sm)' }}>
-                        <Presentation size={13} />
-                        Launch Slide Briefing
-                    </PitchBtn>
-                </PitchBanner>
-
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '0.4rem' }}>
-                    {kpis.map((kpi, i) => (
-                        <div key={i} data-tooltip={kpi.tooltip} style={{
-                            background: 'var(--bg-tertiary)',
-                            borderRadius: 'var(--radius-sm)',
-                            padding: '0.4rem 0.6rem',
-                            borderLeft: `3px solid ${kpi.color}`,
-                            display: 'flex',
-                            flexDirection: 'column',
-                            gap: '0.1rem'
-                        }}>
-                            <div style={{ color: kpi.color, display: 'flex', alignItems: 'center', gap: '0.25rem', fontSize: '0.72rem' }}>
-                                {kpi.icon && React.cloneElement(kpi.icon, { size: 12 })}
-                                <span style={{ fontWeight: 700, color: 'var(--text-primary)' }}>{kpi.label}</span>
-                            </div>
-                            <div style={{ fontSize: '1.15rem', fontWeight: 800, color: kpi.color, lineHeight: 1 }}>
-                                {kpi.value}
-                            </div>
-                            <div style={{ fontSize: '0.65rem', color: 'var(--text-secondary)', lineHeight: 1.2 }}>
-                                {kpi.sub}
-                            </div>
+            <div style={{
+                display: 'grid',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(175px, 1fr))',
+                gap: '0.5rem',
+                marginBottom: '0.6rem',
+            }}>
+                {kpis.map((kpi, i) => (
+                    <div key={i} data-tooltip={kpi.tooltip} style={{
+                        background: 'var(--bg-card)',
+                        border: '1px solid var(--glass-border)',
+                        borderLeft: `3px solid ${kpi.color}`,
+                        borderRadius: 'var(--radius-sm)',
+                        padding: '0.45rem 0.65rem',
+                        display: 'flex',
+                        flexDirection: 'column',
+                        gap: '0.12rem',
+                    }}>
+                        <div style={{ color: kpi.color, display: 'flex', alignItems: 'center', gap: '0.3rem', fontSize: '0.7rem' }}>
+                            {kpi.icon && React.cloneElement(kpi.icon, { size: 12 })}
+                            <span style={{ fontWeight: 700, color: 'var(--text-secondary)', textTransform: 'uppercase', letterSpacing: '0.03em' }}>{kpi.label}</span>
                         </div>
-                    ))}
-                </div>
-
-                {/* Compact Executive Advisory Commentary Block */}
-                <div style={{
-                    background: 'rgba(129, 140, 248, 0.04)',
-                    border: '1px solid rgba(129, 140, 248, 0.15)',
-                    borderLeft: '3px solid var(--accent-primary)',
-                    borderRadius: 'var(--radius-sm)',
-                    padding: '0.4rem 0.6rem',
-                    fontSize: '0.72rem',
-                    color: 'var(--text-secondary)',
-                    lineHeight: '1.35',
-                    marginTop: '0.1rem'
-                }}>
-                    <strong style={{ color: 'var(--accent-primary)', display: 'block', marginBottom: '0.15rem', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
-                        Executive Advisory Takeaway
-                    </strong>
-                    Decoupling transaction volume from raw API cost through caching and local routing models drives significant savings. However, the primary financial engine is reclaiming auditor manual review hours from system exception handling, representing up to 90% of total economic benefit.
-                </div>
+                        <div style={{ fontSize: '1.28rem', fontWeight: 800, color: kpi.color, lineHeight: 1.08 }}>
+                            {kpi.value}
+                        </div>
+                        <div style={{ fontSize: '0.67rem', color: 'var(--text-muted)', lineHeight: 1.15, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                            {compactSubs[i]}
+                        </div>
+                    </div>
+                ))}
             </div>
         );
     }

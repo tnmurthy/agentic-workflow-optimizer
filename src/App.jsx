@@ -176,12 +176,12 @@ const TabContent = styled.div`
 
 const DashboardLayout = styled.div`
     display: grid;
-    grid-template-columns: 360px 1fr;
-    gap: var(--spacing-lg);
-    margin-top: var(--spacing-lg);
-    align-items: start;
+    grid-template-columns: 315px 1fr;
+    gap: 0.75rem;
+    margin-top: 0;
+    align-items: stretch;
 
-    @media (max-width: 1024px) {
+    @media (max-width: 1080px) {
         grid-template-columns: 1fr;
     }
 `;
@@ -189,13 +189,69 @@ const DashboardLayout = styled.div`
 const SidebarColumn = styled.div`
     display: flex;
     flex-direction: column;
-    gap: var(--spacing-md);
 `;
 
 const MainColumn = styled.div`
     display: flex;
     flex-direction: column;
-    gap: var(--spacing-md);
+    gap: 0.55rem;
+    min-width: 0;
+`;
+
+const CockpitToolbar = styled.div`
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    padding: 0.4rem 0.6rem;
+    background: var(--bg-card);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-md);
+`;
+
+const LensGroup = styled.div`
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    flex-wrap: wrap;
+`;
+
+const LensPill = styled.button`
+    border: 1px solid ${({ $active }) => ($active ? 'var(--accent-primary)' : 'transparent')};
+    background: ${({ $active }) => ($active ? 'rgba(129, 140, 248, 0.22)' : 'transparent')};
+    color: ${({ $active }) => ($active ? '#ffffff' : 'var(--text-secondary)')};
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.32rem 0.65rem;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all var(--transition-base);
+
+    &:hover {
+        background: ${({ $active }) => ($active ? 'rgba(129, 140, 248, 0.28)' : 'rgba(255, 255, 255, 0.06)')};
+        color: #ffffff;
+    }
+`;
+
+const VerdictStrip = styled.div`
+    padding: 0.45rem 0.75rem;
+    border-radius: var(--radius-sm);
+    background: rgba(16, 185, 129, 0.08);
+    border: 1px solid rgba(16, 185, 129, 0.22);
+    border-left: 3px solid var(--accent-success);
+    font-size: 0.76rem;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+
+    strong {
+        color: var(--accent-success);
+    }
 `;
 
 const PresetCard = styled.div`
@@ -427,8 +483,16 @@ const AdvanceButton = styled.button`
 `;
 
 const TABS = [
-    { id: 'executive', label: '1. Executive ROI Dashboard', Icon: LayoutDashboard },
-    { id: 'technical', label: '2. System Architecture Deep Dive', Icon: Cpu },
+    { id: 'executive', label: '1. Executive Cockpit', Icon: LayoutDashboard },
+    { id: 'technical', label: '2. Architecture Deep Dive', Icon: Cpu },
+];
+
+const EXEC_LENSES = [
+    { id: 'overview', label: 'Overview (Waterfall + J-Curve)' },
+    { id: 'sankey', label: 'Cost Sankey' },
+    { id: 'flywheel', label: 'Value Flywheel' },
+    { id: 'bowtie', label: 'Bowtie' },
+    { id: 'jcurve', label: '5-Yr J-Curve' },
 ];
 
 function App() {
@@ -465,6 +529,7 @@ function App() {
     const [isPresentationOpen, setIsPresentationOpen] = useState(false);
     const [tokenAnalysis, setTokenAnalysis] = useState(null);
     const [activeTab, setActiveTab] = useState('executive');
+    const [activeLens, setActiveLens] = useState('overview');
     const [selectedPresetId, setSelectedPresetId] = useState('credit_underwriting');
     const [activeTechStep, setActiveTechStep] = useState(1);
 
@@ -545,32 +610,37 @@ function App() {
                 />
             )}
 
-            {/* Header */}
-            <Header onAboutClick={() => setIsAboutOpen(true)} />
+            {/* Compact Single-Row Executive Header */}
+            <Header
+                onAboutClick={() => setIsAboutOpen(true)}
+                onEnterPresentation={() => setIsPresentationOpen(true)}
+                tabs={TABS}
+                activeTab={activeTab}
+                onTabChange={setActiveTab}
+            />
 
-            {/* Tab Navigation */}
-            <TabBar role="tablist" aria-label="Page sections">
-                {TABS.map(({ id, label, Icon }) => (
-                    <TabButton
-                        key={id}
-                        role="tab"
-                        id={`tab-${id}`}
-                        aria-selected={activeTab === id}
-                        aria-controls={`tabpanel-${id}`}
-                        $active={activeTab === id}
-                        onClick={() => setActiveTab(id)}
-                    >
-                        <Icon size={16} />
-                        {label}
-                    </TabButton>
-                ))}
-            </TabBar>
-
-            {/* Tab: Executive ROI Dashboard */}
+            {/* Tab: Single-Screen Executive ROI Cockpit */}
             <TabContent $active={activeTab === 'executive'} role="tabpanel" id="tabpanel-executive" aria-labelledby="tab-executive" className="executive-cockpit">
+                {/* Full-width 6-tile Executive KPI Ribbon */}
+                <ExecDashboard
+                    pricePerThousand={pricePerThousand}
+                    monthlyRequests={monthlyRequests}
+                    monthlyTokens={monthlyTokens}
+                    laborRate={laborRate}
+                    auditTime={auditTime}
+                    monoError={monoError}
+                    agenticError={agenticError}
+                    implCost={calculatedImplCost}
+                    cacheHitRate={cacheHitRate}
+                    frontierMix={frontierMix}
+                    contractDiscount={contractDiscount}
+                    maintenancePercent={maintenancePercent}
+                    compact={true}
+                    onEnterPresentation={() => setIsPresentationOpen(true)}
+                />
+
                 <DashboardLayout className="executive-layout">
                     <SidebarColumn>
-                        {/* Compact Lever Calculator with Presets */}
                         <CostCalculator
                             pricePerThousand={pricePerThousand}
                             onPriceChange={setPricePerThousand}
@@ -614,105 +684,23 @@ function App() {
                     </SidebarColumn>
 
                     <MainColumn>
-                        {/* Executive Scorecard & Slides Pitch */}
-                        <ExecDashboard
-                            pricePerThousand={pricePerThousand}
-                            monthlyRequests={monthlyRequests}
-                            monthlyTokens={monthlyTokens}
-                            laborRate={laborRate}
-                            auditTime={auditTime}
-                            monoError={monoError}
-                            agenticError={agenticError}
-                            implCost={calculatedImplCost}
-                            cacheHitRate={cacheHitRate}
-                            frontierMix={frontierMix}
-                            contractDiscount={contractDiscount}
-                            maintenancePercent={maintenancePercent}
-                            compact={true} // Render compact scorecard
-                            onEnterPresentation={() => setIsPresentationOpen(true)}
-                        />
+                        {/* Visual Lens Switcher + Inline Exports */}
+                        <CockpitToolbar>
+                            <LensGroup role="tablist" aria-label="Executive visual lens">
+                                {EXEC_LENSES.map((lens) => (
+                                    <LensPill
+                                        key={lens.id}
+                                        type="button"
+                                        role="tab"
+                                        aria-selected={activeLens === lens.id}
+                                        $active={activeLens === lens.id}
+                                        onClick={() => setActiveLens(lens.id)}
+                                    >
+                                        {lens.label}
+                                    </LensPill>
+                                ))}
+                            </LensGroup>
 
-                        {/* J-Curve projection chart */}
-                        <Section style={{ marginTop: 0 }}>
-                            <ProjectionCharts
-                                pricePerThousand={pricePerThousand}
-                                monthlyRequests={monthlyRequests}
-                                monthlyTokens={monthlyTokens}
-                                laborRate={laborRate}
-                                auditTime={auditTime}
-                                monoError={monoError}
-                                agenticError={agenticError}
-                                implCost={calculatedImplCost}
-                                cacheHitRate={cacheHitRate}
-                                frontierMix={frontierMix}
-                                contractDiscount={contractDiscount}
-                                maintenancePercent={maintenancePercent}
-                                compact={true}
-                            />
-                        </Section>
-
-                        {/* Flywheel & Waterfall TCO Bridge */}
-                        <GridSection className="grid grid-2 gap-lg" style={{ marginTop: 0 }}>
-                            <AgenticFlywheel
-                                pricePerThousand={pricePerThousand}
-                                monthlyRequests={monthlyRequests}
-                                laborRate={laborRate}
-                                auditTime={auditTime}
-                                monoError={monoError}
-                                agenticError={agenticError}
-                                implCost={calculatedImplCost}
-                                cacheHitRate={cacheHitRate}
-                                frontierMix={frontierMix}
-                                contractDiscount={contractDiscount}
-                                maintenancePercent={maintenancePercent}
-                            />
-                            <TcoWaterfall
-                                pricePerThousand={pricePerThousand}
-                                monthlyRequests={monthlyRequests}
-                                laborRate={laborRate}
-                                auditTime={auditTime}
-                                monoError={monoError}
-                                agenticError={agenticError}
-                                implCost={calculatedImplCost}
-                                cacheHitRate={cacheHitRate}
-                                frontierMix={frontierMix}
-                                contractDiscount={contractDiscount}
-                                maintenancePercent={maintenancePercent}
-                            />
-                        </GridSection>
-
-                        {/* Legacy-to-Agentic Bowtie Diagram */}
-                        <Section style={{ marginTop: 0 }}>
-                            <BowtieDiagram
-                                pricePerThousand={pricePerThousand}
-                                monthlyRequests={monthlyRequests}
-                                laborRate={laborRate}
-                                auditTime={auditTime}
-                                monoError={monoError}
-                                agenticError={agenticError}
-                                cacheHitRate={cacheHitRate}
-                                frontierMix={frontierMix}
-                                contractDiscount={contractDiscount}
-                            />
-                        </Section>
-
-                        {/* Live Cost & Savings Sankey Flow */}
-                        <Section style={{ marginTop: 0 }}>
-                            <CostBreakdownSankey
-                                pricePerThousand={pricePerThousand}
-                                monthlyRequests={monthlyRequests}
-                                laborRate={laborRate}
-                                auditTime={auditTime}
-                                monoError={monoError}
-                                agenticError={agenticError}
-                                cacheHitRate={cacheHitRate}
-                                frontierMix={frontierMix}
-                                contractDiscount={contractDiscount}
-                            />
-                        </Section>
-
-                        {/* PDF / CSV Exports */}
-                        <Section style={{ marginTop: 0 }}>
                             <ExportTools
                                 pricePerThousand={pricePerThousand}
                                 monthlyRequests={monthlyRequests}
@@ -728,7 +716,124 @@ function App() {
                                 maintenancePercent={maintenancePercent}
                                 compact={true}
                             />
-                        </Section>
+                        </CockpitToolbar>
+
+                        {/* Single-Screen Active Visual Stage */}
+                        {activeLens === 'overview' && (
+                            <div className="grid grid-2" style={{ gap: '0.75rem', alignItems: 'stretch' }}>
+                                <TcoWaterfall
+                                    pricePerThousand={pricePerThousand}
+                                    monthlyRequests={monthlyRequests}
+                                    laborRate={laborRate}
+                                    auditTime={auditTime}
+                                    monoError={monoError}
+                                    agenticError={agenticError}
+                                    implCost={calculatedImplCost}
+                                    cacheHitRate={cacheHitRate}
+                                    frontierMix={frontierMix}
+                                    contractDiscount={contractDiscount}
+                                    maintenancePercent={maintenancePercent}
+                                />
+                                <ProjectionCharts
+                                    pricePerThousand={pricePerThousand}
+                                    monthlyRequests={monthlyRequests}
+                                    monthlyTokens={monthlyTokens}
+                                    laborRate={laborRate}
+                                    auditTime={auditTime}
+                                    monoError={monoError}
+                                    agenticError={agenticError}
+                                    implCost={calculatedImplCost}
+                                    cacheHitRate={cacheHitRate}
+                                    frontierMix={frontierMix}
+                                    contractDiscount={contractDiscount}
+                                    maintenancePercent={maintenancePercent}
+                                    compact={true}
+                                />
+                            </div>
+                        )}
+
+                        {activeLens === 'sankey' && (
+                            <CostBreakdownSankey
+                                pricePerThousand={pricePerThousand}
+                                monthlyRequests={monthlyRequests}
+                                laborRate={laborRate}
+                                auditTime={auditTime}
+                                monoError={monoError}
+                                agenticError={agenticError}
+                                cacheHitRate={cacheHitRate}
+                                frontierMix={frontierMix}
+                                contractDiscount={contractDiscount}
+                            />
+                        )}
+
+                        {activeLens === 'flywheel' && (
+                            <AgenticFlywheel
+                                pricePerThousand={pricePerThousand}
+                                monthlyRequests={monthlyRequests}
+                                laborRate={laborRate}
+                                auditTime={auditTime}
+                                monoError={monoError}
+                                agenticError={agenticError}
+                                implCost={calculatedImplCost}
+                                cacheHitRate={cacheHitRate}
+                                frontierMix={frontierMix}
+                                contractDiscount={contractDiscount}
+                                maintenancePercent={maintenancePercent}
+                            />
+                        )}
+
+                        {activeLens === 'bowtie' && (
+                            <BowtieDiagram
+                                pricePerThousand={pricePerThousand}
+                                monthlyRequests={monthlyRequests}
+                                laborRate={laborRate}
+                                auditTime={auditTime}
+                                monoError={monoError}
+                                agenticError={agenticError}
+                                cacheHitRate={cacheHitRate}
+                                frontierMix={frontierMix}
+                                contractDiscount={contractDiscount}
+                            />
+                        )}
+
+                        {activeLens === 'jcurve' && (
+                            <ProjectionCharts
+                                pricePerThousand={pricePerThousand}
+                                monthlyRequests={monthlyRequests}
+                                monthlyTokens={monthlyTokens}
+                                laborRate={laborRate}
+                                auditTime={auditTime}
+                                monoError={monoError}
+                                agenticError={agenticError}
+                                implCost={calculatedImplCost}
+                                cacheHitRate={cacheHitRate}
+                                frontierMix={frontierMix}
+                                contractDiscount={contractDiscount}
+                                maintenancePercent={maintenancePercent}
+                                compact={true}
+                            />
+                        )}
+
+                        <VerdictStrip>
+                            <span>
+                                <strong>CXO Verdict:</strong> Automated schema repair ({monoError}% → {agenticError}%) + {cacheHitRate}% semantic caching decouple human audit headcount from volume growth.
+                            </span>
+                            <button
+                                type="button"
+                                onClick={() => setActiveTab('technical')}
+                                style={{
+                                    background: 'transparent',
+                                    border: 'none',
+                                    color: 'var(--accent-primary)',
+                                    fontWeight: 700,
+                                    fontSize: '0.75rem',
+                                    cursor: 'pointer',
+                                    whiteSpace: 'nowrap',
+                                }}
+                            >
+                                Open Architecture Deep Dive →
+                            </button>
+                        </VerdictStrip>
                     </MainColumn>
                 </DashboardLayout>
             </TabContent>
@@ -958,15 +1063,17 @@ function App() {
                 </AccordionStep>
             </TabContent>
 
-            {/* Footer */}
-            <Footer>
-                <FooterHeading>
-                    Ready to Deploy Your Future?
-                </FooterHeading>
-                <FooterText>
-                    Strategic Token & Operational Labor Cost Optimization Modeling Engine. Designed for Management Consultants & Senior Decision Makers.
-                </FooterText>
-            </Footer>
+            {/* Footer shown in Deep Dive tab to keep Executive Cockpit 1-page */}
+            {activeTab === 'technical' && (
+                <Footer>
+                    <FooterHeading>
+                        Ready to Deploy Your Future?
+                    </FooterHeading>
+                    <FooterText>
+                        Strategic Token &amp; Operational Labor Cost Optimization Modeling Engine. Designed for Management Consultants &amp; Senior Decision Makers.
+                    </FooterText>
+                </Footer>
+            )}
         </AppContainer>
     );
 }
