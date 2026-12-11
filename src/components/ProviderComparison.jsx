@@ -3,6 +3,7 @@ import { Building2, Check, RefreshCw, Sparkles } from 'lucide-react';
 import { llmProviders as fallbackProviders, getModel } from '../data/llmProviders';
 import { monolithicTokens, agenticTotalTokens } from '../data/workflowData';
 import { calculateCost, calculateSavings, formatCurrency } from '../utils/calculations';
+import ModelParetoChart from './ModelParetoChart';
 
 const ProviderComparison = ({
     providers = fallbackProviders,
@@ -273,6 +274,19 @@ const ProviderComparison = ({
                         </p>
                     </div>
                 </div>
+
+                {/* Pareto Frontier Scatter */}
+                <ModelParetoChart
+                    providers={activeProviders}
+                    selectedModelId={currentModel.id}
+                    onSelectPoint={(pt) => {
+                        setSelectedProvider(pt.providerId);
+                        setSelectedModel(pt.id);
+                        if (onApplyModelRate) {
+                            onApplyModelRate(parseFloat(pt.blendedPer1K.toFixed(6)), pt);
+                        }
+                    }}
+                />
 
                 {/* Quick Comparison Table */}
                 <div style={{ marginTop: 'var(--spacing-xl)' }}>

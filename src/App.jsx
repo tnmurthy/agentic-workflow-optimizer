@@ -15,6 +15,10 @@ import AboutModal from './components/AboutModal';
 import ProjectInfo from './components/ProjectInfo';
 import TokenFlowSankey from './components/TokenFlowSankey';
 import CostBreakdownSankey from './components/CostBreakdownSankey';
+import AgenticFlywheel from './components/AgenticFlywheel';
+import BowtieDiagram from './components/BowtieDiagram';
+import TcoWaterfall from './components/TcoWaterfall';
+import SelfHealingFunnel from './components/SelfHealingFunnel';
 import RunTrace from './components/RunTrace';
 import PresentationDeck from './components/PresentationDeck';
 import BenchmarkMode from './components/BenchmarkMode';
@@ -647,6 +651,51 @@ function App() {
                             />
                         </Section>
 
+                        {/* Flywheel & Waterfall TCO Bridge */}
+                        <GridSection className="grid grid-2 gap-lg" style={{ marginTop: 0 }}>
+                            <AgenticFlywheel
+                                pricePerThousand={pricePerThousand}
+                                monthlyRequests={monthlyRequests}
+                                laborRate={laborRate}
+                                auditTime={auditTime}
+                                monoError={monoError}
+                                agenticError={agenticError}
+                                implCost={calculatedImplCost}
+                                cacheHitRate={cacheHitRate}
+                                frontierMix={frontierMix}
+                                contractDiscount={contractDiscount}
+                                maintenancePercent={maintenancePercent}
+                            />
+                            <TcoWaterfall
+                                pricePerThousand={pricePerThousand}
+                                monthlyRequests={monthlyRequests}
+                                laborRate={laborRate}
+                                auditTime={auditTime}
+                                monoError={monoError}
+                                agenticError={agenticError}
+                                implCost={calculatedImplCost}
+                                cacheHitRate={cacheHitRate}
+                                frontierMix={frontierMix}
+                                contractDiscount={contractDiscount}
+                                maintenancePercent={maintenancePercent}
+                            />
+                        </GridSection>
+
+                        {/* Legacy-to-Agentic Bowtie Diagram */}
+                        <Section style={{ marginTop: 0 }}>
+                            <BowtieDiagram
+                                pricePerThousand={pricePerThousand}
+                                monthlyRequests={monthlyRequests}
+                                laborRate={laborRate}
+                                auditTime={auditTime}
+                                monoError={monoError}
+                                agenticError={agenticError}
+                                cacheHitRate={cacheHitRate}
+                                frontierMix={frontierMix}
+                                contractDiscount={contractDiscount}
+                            />
+                        </Section>
+
                         {/* Live Cost & Savings Sankey Flow */}
                         <Section style={{ marginTop: 0 }}>
                             <CostBreakdownSankey
@@ -733,6 +782,13 @@ function App() {
                                 By isolating tasks (like schema validation or text parsing) into granular sub-agents, we achieve up to 75% token volume reduction. The self-healing loop acts as an automated triage, stopping corrupted JSON payloads before they hit downstream pipelines.
                             </CommentaryCard>
                             <WorkflowDiagram />
+
+                            <SelfHealingFunnel
+                                monthlyRequests={monthlyRequests}
+                                cacheHitRate={cacheHitRate}
+                                monoError={monoError}
+                                agenticError={agenticError}
+                            />
 
                             <GridSection className="grid grid-2 gap-lg" style={{ marginTop: 'var(--spacing-md)' }}>
                                 <TokenizerInput
