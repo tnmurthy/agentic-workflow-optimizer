@@ -613,6 +613,21 @@ function App() {
                             />
                         </Section>
 
+                        {/* Live Cost & Savings Sankey Flow */}
+                        <Section style={{ marginTop: 0 }}>
+                            <CostBreakdownSankey
+                                pricePerThousand={pricePerThousand}
+                                monthlyRequests={monthlyRequests}
+                                laborRate={laborRate}
+                                auditTime={auditTime}
+                                monoError={monoError}
+                                agenticError={agenticError}
+                                cacheHitRate={cacheHitRate}
+                                frontierMix={frontierMix}
+                                contractDiscount={contractDiscount}
+                            />
+                        </Section>
+
                         {/* PDF / CSV Exports */}
                         <Section style={{ marginTop: 0 }}>
                             <ExportTools
@@ -704,7 +719,17 @@ function App() {
                                     <h3 className="mb-sm" style={{ fontSize: '1.1rem', textTransform: 'uppercase', letterSpacing: '0.05em', color: 'var(--accent-secondary)' }}>
                                         Token Cost Flow (Sankey)
                                     </h3>
-                                    <CostBreakdownSankey />
+                                    <CostBreakdownSankey
+                                        pricePerThousand={pricePerThousand}
+                                        monthlyRequests={monthlyRequests}
+                                        laborRate={laborRate}
+                                        auditTime={auditTime}
+                                        monoError={monoError}
+                                        agenticError={agenticError}
+                                        cacheHitRate={cacheHitRate}
+                                        frontierMix={frontierMix}
+                                        contractDiscount={contractDiscount}
+                                    />
                                 </div>
                             </GridSection>
 
