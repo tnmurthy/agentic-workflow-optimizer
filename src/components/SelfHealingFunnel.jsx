@@ -7,9 +7,12 @@ const Card = styled.div`
     background: var(--bg-card);
     border: 1px solid var(--glass-border);
     border-radius: var(--radius-lg);
-    padding: var(--spacing-lg);
+    padding: var(--spacing-md);
     box-shadow: var(--shadow-md);
-    margin-top: var(--spacing-md);
+    margin-top: 0;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
 `;
 
 const Header = styled.div`

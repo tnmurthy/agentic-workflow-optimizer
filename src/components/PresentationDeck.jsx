@@ -17,7 +17,7 @@ const Overlay = styled.div`
     display: flex;
     flex-direction: column;
     color: #f8fafc;
-    font-family: 'Outfit', 'Inter', -apple-system, sans-serif;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
 `;
 
 const DeckHeader = styled.header`

@@ -23,6 +23,8 @@ ChartJS.register(
     Legend
 );
 
+ChartJS.defaults.font.family = "'Inter', system-ui, -apple-system, sans-serif";
+
 const Badge = styled.div`
     font-size: 1.25rem;
     padding: 0.75rem 1.5rem;

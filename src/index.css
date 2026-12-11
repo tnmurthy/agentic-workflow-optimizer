@@ -57,12 +57,22 @@ body {
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
   background-color: var(--bg-primary);
   color: var(--text-primary);
-  line-height: 1.6;
+  line-height: 1.5;
   min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   background-image: 
     radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.08) 0px, transparent 50%),
     radial-gradient(at 100% 0%, rgba(167, 139, 250, 0.08) 0px, transparent 50%),
     radial-gradient(at 50% 100%, rgba(6, 182, 212, 0.05) 0px, transparent 50%);
+}
+
+button, input, select, textarea, svg, svg text {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+table, .value, .value-display {
+  font-variant-numeric: tabular-nums;
 }
 
 /* Typography */
@@ -393,21 +403,47 @@ p {
   }
 }
 
-/* Executive Cockpit Viewport Optimizations */
+/* Executive & Architecture Single-Page Cockpit Consistency */
 .executive-cockpit .executive-layout {
-  gap: var(--spacing-sm) !important;
-  margin-top: var(--spacing-sm) !important;
+  gap: 0.75rem !important;
+  margin-top: 0 !important;
 }
 
-.executive-cockpit .card {
-  padding: 0.6rem var(--spacing-sm) !important;
+.executive-cockpit .card,
+.architecture-cockpit .card {
+  padding: 0.75rem 0.95rem !important;
   border-radius: var(--radius-md) !important;
   box-shadow: var(--shadow-sm) !important;
+  margin-bottom: 0 !important;
 }
 
-.executive-cockpit .card-header {
-  margin-bottom: 0.4rem !important;
-  padding-bottom: 0.4rem !important;
+.executive-cockpit .card-header,
+.architecture-cockpit .card-header {
+  margin-bottom: 0.55rem !important;
+  padding-bottom: 0.45rem !important;
+}
+
+.executive-cockpit h2,
+.architecture-cockpit h2 {
+  font-size: 1.05rem !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.01em !important;
+  margin-bottom: 0.15rem !important;
+}
+
+.executive-cockpit h3,
+.architecture-cockpit h3 {
+  font-size: 0.98rem !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.01em !important;
+  margin-bottom: 0.15rem !important;
+}
+
+.executive-cockpit .card-header p,
+.architecture-cockpit .card-header p {
+  font-size: 0.78rem !important;
+  line-height: 1.35 !important;
+  margin-bottom: 0 !important;
 }
 
 .executive-cockpit .input-group {

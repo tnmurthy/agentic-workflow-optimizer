@@ -6,14 +6,14 @@ import { agents as defaultAgents, monolithicTokens as defaultMonolithicTokens, a
 import { formatNumber } from '../utils/calculations';
 
 const Container = styled.div`
-    margin: var(--spacing-md) 0;
+    margin: 0;
 `;
 
 const Card = styled.div`
     background: var(--bg-card);
     border: 1px solid var(--glass-border);
     border-radius: var(--radius-lg);
-    padding: var(--spacing-lg);
+    padding: var(--spacing-md);
     box-shadow: var(--shadow-md);
 `;
 

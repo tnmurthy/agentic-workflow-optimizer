@@ -29,6 +29,8 @@ ChartJS.register(
     Filler
 );
 
+ChartJS.defaults.font.family = "'Inter', system-ui, -apple-system, sans-serif";
+
 const commonCardStyles = css`
     padding: var(--spacing-md);
     border-radius: var(--radius-md);

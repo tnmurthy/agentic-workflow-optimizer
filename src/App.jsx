@@ -495,6 +495,16 @@ const EXEC_LENSES = [
     { id: 'jcurve', label: '5-Yr J-Curve' },
 ];
 
+const ARCH_LENSES = [
+    { id: 'pipeline', label: '1. Pipeline & Funnel' },
+    { id: 'tokenizer', label: '2. Live Tokenizer' },
+    { id: 'sankeys', label: '3. Payload & Cost Sankeys' },
+    { id: 'scenarios', label: '4. Benchmarks & Builder' },
+    { id: 'models', label: '5. Live Models & Pareto' },
+    { id: 'brief', label: '6. Strategic Brief' },
+    { id: 'trace', label: '7. Run Trace & Badges' },
+];
+
 function App() {
     // LLM pricing list (dynamically updated via OpenRouter)
     const [providers, setProviders] = useState(staticFallbackProviders);
@@ -530,8 +540,8 @@ function App() {
     const [tokenAnalysis, setTokenAnalysis] = useState(null);
     const [activeTab, setActiveTab] = useState('executive');
     const [activeLens, setActiveLens] = useState('overview');
+    const [activeArchLens, setActiveArchLens] = useState('pipeline');
     const [selectedPresetId, setSelectedPresetId] = useState('credit_underwriting');
-    const [activeTechStep, setActiveTechStep] = useState(1);
 
     const syncPricing = async (forceRefresh = false) => {
         if (forceRefresh) {
@@ -838,242 +848,123 @@ function App() {
                 </DashboardLayout>
             </TabContent>
 
-            {/* Tab: Technical deep Dive */}
-            <TabContent $active={activeTab === 'technical'} role="tabpanel" id="tabpanel-technical" aria-labelledby="tab-technical" style={{ marginTop: 'var(--spacing-lg)' }}>
-                {/* Step 1: Strategic Briefing */}
-                <AccordionStep>
-                    <AccordionHeader onClick={() => setActiveTechStep(activeTechStep === 1 ? null : 1)}>
-                        <AccordionTitleBlock>
-                            <div className="title-row">
-                                <TechStepBadge style={{ marginBottom: 0 }}>Step 1</TechStepBadge>
-                                <h3>Strategic Briefing: The Economic Case for Agentic AI</h3>
-                            </div>
-                            <p>Evaluating the operational leverage and cost avoidance of shifting from monolithic prompting to automated, self-healing agent pipelines.</p>
-                        </AccordionTitleBlock>
-                        {activeTechStep === 1 ? <ChevronUp size={18} /> : <ChevronDown size={18} />}
-                    </AccordionHeader>
-                    {activeTechStep === 1 && (
-                        <AccordionContent>
-                            <CommentaryCard>
-                                <h4><Lightbulb size={16} /> Strategic Advisor Note</h4>
-                                Monolithic prompts scale costs linearly and exhibit high failure rates under volume. Shifting to an assembly line of specialized agents decouples labor costs from transaction growth, delivering a defensible path to 10x ROI.
-                            </CommentaryCard>
-                            <ProjectInfo />
-                            <NarrativeConnector style={{ marginTop: 'var(--spacing-md)' }}>
-                                <span>👉</span>
-                                <span>Once the business case is established, proceed to <strong>Step 2: Technical Leverage</strong> to see how this efficiency is engineered at the token and workflow level.</span>
-                                <AdvanceButton onClick={() => setActiveTechStep(2)}>Open Step 2</AdvanceButton>
-                            </NarrativeConnector>
-                        </AccordionContent>
-                    )}
-                </AccordionStep>
+            {/* Tab: Single-Page Architecture Deep Dive Cockpit */}
+            <TabContent $active={activeTab === 'technical'} role="tabpanel" id="tabpanel-technical" aria-labelledby="tab-technical" className="architecture-cockpit">
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.65rem' }}>
+                    <CockpitToolbar>
+                        <LensGroup role="tablist" aria-label="Architecture deep dive modules">
+                            {ARCH_LENSES.map((lens) => (
+                                <LensPill
+                                    key={lens.id}
+                                    type="button"
+                                    role="tab"
+                                    aria-selected={activeArchLens === lens.id}
+                                    $active={activeArchLens === lens.id}
+                                    onClick={() => setActiveArchLens(lens.id)}
+                                >
+                                    {lens.label}
+                                </LensPill>
+                            ))}
+                        </LensGroup>
 
-                {/* Step 2: Proving the Technical Leverage */}
-                <AccordionStep>
-                    <AccordionHeader onClick={() => setActiveTechStep(activeTechStep === 2 ? null : 2)}>
-                        <AccordionTitleBlock>
-                            <div className="title-row">
-                                <TechStepBadge style={{ marginBottom: 0 }}>Step 2</TechStepBadge>
-                                <h3>Technical Leverage: Payload Compression & Workflow Decomposition</h3>
-                            </div>
-                            <p>Analyzing token consumption patterns, payload flow routing, and automated self-healing execution loops.</p>
-                        </AccordionTitleBlock>
-                        {activeTechStep === 2 ? <ChevronUp size={18} /> : <ChevronDown size={18} />}
-                    </AccordionHeader>
-                    {activeTechStep === 2 && (
-                        <AccordionContent>
-                            <CommentaryCard>
-                                <h4><Lightbulb size={16} /> Solutions Architect Analysis</h4>
-                                By isolating tasks (like schema validation or text parsing) into granular sub-agents, we achieve up to 75% token volume reduction. The self-healing loop acts as an automated triage, stopping corrupted JSON payloads before they hit downstream pipelines.
-                            </CommentaryCard>
+                        <button
+                            type="button"
+                            onClick={() => setActiveTab('executive')}
+                            style={{
+                                background: 'transparent',
+                                border: '1px solid var(--glass-border)',
+                                borderRadius: 'var(--radius-sm)',
+                                padding: '0.32rem 0.65rem',
+                                color: 'var(--accent-primary)',
+                                fontWeight: 700,
+                                fontSize: '0.75rem',
+                                cursor: 'pointer',
+                                whiteSpace: 'nowrap',
+                            }}
+                        >
+                            ← Executive Cockpit
+                        </button>
+                    </CockpitToolbar>
+
+                    {activeArchLens === 'pipeline' && (
+                        <div className="grid grid-2" style={{ gap: '0.75rem', alignItems: 'stretch' }}>
                             <WorkflowDiagram />
-
                             <SelfHealingFunnel
                                 monthlyRequests={monthlyRequests}
                                 cacheHitRate={cacheHitRate}
                                 monoError={monoError}
                                 agenticError={agenticError}
                             />
-
-                            <GridSection className="grid grid-2 gap-lg" style={{ marginTop: 'var(--spacing-md)' }}>
-                                <TokenizerInput
-                                    analysis={tokenAnalysis}
-                                    onAnalysisChange={setTokenAnalysis}
-                                />
-                                <TokenComparison />
-                            </GridSection>
-
-                            <GridSection className="grid grid-2 gap-lg" style={{ marginTop: 'var(--spacing-md)' }}>
-                                <div>
-                                    <h3 className="mb-sm" style={{ fontSize: '1.1rem', textTransform: 'uppercase', letterSpacing: '0.05em', color: 'var(--accent-secondary)' }}>
-                                        Token Payload Flow (Sankey)
-                                    </h3>
-                                    <TokenFlowSankey tokenAnalysis={tokenAnalysis} />
-                                </div>
-                                <div>
-                                    <h3 className="mb-sm" style={{ fontSize: '1.1rem', textTransform: 'uppercase', letterSpacing: '0.05em', color: 'var(--accent-secondary)' }}>
-                                        Token Cost Flow (Sankey)
-                                    </h3>
-                                    <CostBreakdownSankey
-                                        pricePerThousand={pricePerThousand}
-                                        monthlyRequests={monthlyRequests}
-                                        laborRate={laborRate}
-                                        auditTime={auditTime}
-                                        monoError={monoError}
-                                        agenticError={agenticError}
-                                        cacheHitRate={cacheHitRate}
-                                        frontierMix={frontierMix}
-                                        contractDiscount={contractDiscount}
-                                    />
-                                </div>
-                            </GridSection>
-
-                            <NarrativeConnector style={{ marginTop: 'var(--spacing-md)' }}>
-                                <span>👉</span>
-                                <span>With the technical leverage validated, navigate to <strong>Step 3: Architectural Scenarios</strong> to apply these principles to standard enterprise case studies.</span>
-                                <AdvanceButton onClick={() => setActiveTechStep(3)}>Open Step 3</AdvanceButton>
-                            </NarrativeConnector>
-                        </AccordionContent>
+                        </div>
                     )}
-                </AccordionStep>
 
-                {/* Step 3: Industry Case Studies & Custom Architecture */}
-                <AccordionStep>
-                    <AccordionHeader onClick={() => setActiveTechStep(activeTechStep === 3 ? null : 3)}>
-                        <AccordionTitleBlock>
-                            <div className="title-row">
-                                <TechStepBadge style={{ marginBottom: 0 }}>Step 3</TechStepBadge>
-                                <h3>Architectural Scenarios: Benchmarking Enterprise Scenarios</h3>
-                            </div>
-                            <p>Reviewing historical performance baselines from real-world agent deployments and tailoring the architecture to your transaction patterns.</p>
-                        </AccordionTitleBlock>
-                        {activeTechStep === 3 ? <ChevronUp size={18} /> : <ChevronDown size={18} />}
-                    </AccordionHeader>
-                    {activeTechStep === 3 && (
-                        <AccordionContent>
-                            <CommentaryCard>
-                                <h4><Lightbulb size={16} /> Industry Benchmarking Insight</h4>
-                                Operational baselines from real-world deployments (e.g. Credit Underwriting, Telco Routing) demonstrate that standardizing on validated agent patterns resolves accuracy drift and lowers outlier correction costs from 14% to under 2%.
-                            </CommentaryCard>
-                            <GridSection className="grid grid-2 gap-lg" style={{ marginTop: 0 }}>
-                                <BenchmarkMode
-                                    setMonthlyRequests={setMonthlyRequests}
-                                    setMonthlyTokens={setMonthlyTokens}
-                                    setLaborRate={setLaborRate}
-                                    setAuditTime={setAuditTime}
-                                    setMonoError={setMonoError}
-                                    setAgenticError={setAgenticError}
-                                />
-                                <ScenarioBuilder />
-                            </GridSection>
-
-                            <NarrativeConnector style={{ marginTop: 'var(--spacing-md)' }}>
-                                <span>👉</span>
-                                <span>After configuring your architectural scenario, move to <strong>Step 4: Quantifying the Financial Business Case</strong> to perform deep-dive financial modeling and cost projections.</span>
-                                <AdvanceButton onClick={() => setActiveTechStep(4)}>Open Step 4</AdvanceButton>
-                            </NarrativeConnector>
-                        </AccordionContent>
-                    )}
-                </AccordionStep>
-
-                {/* Step 4: Quantifying the Financial Business Case */}
-                <AccordionStep>
-                    <AccordionHeader onClick={() => setActiveTechStep(activeTechStep === 4 ? null : 4)}>
-                        <AccordionTitleBlock>
-                            <div className="title-row">
-                                <TechStepBadge style={{ marginBottom: 0 }}>Step 4</TechStepBadge>
-                                <h3>Economic Business Case: Total Cost of Ownership (TCO) & ROI</h3>
-                            </div>
-                            <p>Modeling long-term capital efficiency, provider pricing options, and cash flow projections to build a defensible capital appropriation request.</p>
-                        </AccordionTitleBlock>
-                        {activeTechStep === 4 ? <ChevronUp size={18} /> : <ChevronDown size={18} />}
-                    </AccordionHeader>
-                    {activeTechStep === 4 && (
-                        <AccordionContent>
-                            <CommentaryCard>
-                                <h4><Lightbulb size={16} /> Financial Planning Advisory</h4>
-                                While token price reductions contribute to margins, the true driver of enterprise NPV is operational capacity reclamation. Reclaiming auditor hours yields up to 90% of the calculated cumulative benefit, driving payback periods to under 4 months.
-                            </CommentaryCard>
-                            <ProviderComparison
-                                providers={providers}
-                                pricingSyncInfo={pricingSyncInfo}
-                                onRefreshPricing={() => syncPricing(true)}
-                                onApplyModelRate={(blendedRate, model) => {
-                                    setSelectedModelId(model.id);
-                                    setPricePerThousand(blendedRate);
-                                }}
+                    {activeArchLens === 'tokenizer' && (
+                        <div className="grid grid-2" style={{ gap: '0.75rem', alignItems: 'start' }}>
+                            <TokenizerInput
+                                analysis={tokenAnalysis}
+                                onAnalysisChange={setTokenAnalysis}
                             />
-
-                            <Section style={{ marginTop: 'var(--spacing-md)' }}>
-                                <ExecDashboard
-                                    pricePerThousand={pricePerThousand}
-                                    monthlyRequests={monthlyRequests}
-                                    monthlyTokens={monthlyTokens}
-                                    laborRate={laborRate}
-                                    auditTime={auditTime}
-                                    monoError={monoError}
-                                    agenticError={agenticError}
-                                    implCost={calculatedImplCost}
-                                    cacheHitRate={cacheHitRate}
-                                    frontierMix={frontierMix}
-                                    contractDiscount={contractDiscount}
-                                    maintenancePercent={maintenancePercent}
-                                    compact={false} // Full details view
-                                    onEnterPresentation={() => setIsPresentationOpen(true)}
-                                />
-                            </Section>
-
-                            <NarrativeConnector style={{ marginTop: 'var(--spacing-md)' }}>
-                                <span>👉</span>
-                                <span>With the economics quantified, proceed to <strong>Step 5: Steering Committee Exports</strong> to download board-ready assets and review final system logs.</span>
-                                <AdvanceButton onClick={() => setActiveTechStep(5)}>Open Step 5</AdvanceButton>
-                            </NarrativeConnector>
-                        </AccordionContent>
+                            <TokenComparison />
+                        </div>
                     )}
-                </AccordionStep>
 
-                {/* Step 5: Steering Committee Exports & Debug Sandbox */}
-                <AccordionStep>
-                    <AccordionHeader onClick={() => setActiveTechStep(activeTechStep === 5 ? null : 5)}>
-                        <AccordionTitleBlock>
-                            <div className="title-row">
-                                <TechStepBadge style={{ marginBottom: 0 }}>Step 5</TechStepBadge>
-                                <h3>Executive Deliverables: Board-Ready Reporting & Tracing</h3>
-                            </div>
-                            <p>Extracting steering committee presentation decks, downloading financial models, and verifying operational execution traces.</p>
-                        </AccordionTitleBlock>
-                        {activeTechStep === 5 ? <ChevronUp size={18} /> : <ChevronDown size={18} />}
-                    </AccordionHeader>
-                    {activeTechStep === 5 && (
-                        <AccordionContent>
-                            <CommentaryCard>
-                                <h4><Lightbulb size={16} /> Steering Committee Guideline</h4>
-                                To secure board-level appropriation, export the formal PDF Business Case Memo and CSV Financial Model. The runtime execution traces provide the required compliance trail to satisfy institutional auditing standards.
-                            </CommentaryCard>
-                            <GridSection className="grid grid-2 gap-lg" style={{ marginTop: 0 }}>
-                                <RunTrace />
-                                <Gamification
-                                    monthlyTokens={monthlyTokens}
-                                    monthlyRequests={monthlyRequests}
-                                    pricePerThousand={pricePerThousand}
-                                />
-                            </GridSection>
-                        </AccordionContent>
+                    {activeArchLens === 'sankeys' && (
+                        <div className="grid grid-2" style={{ gap: '0.75rem', alignItems: 'stretch' }}>
+                            <TokenFlowSankey tokenAnalysis={tokenAnalysis} />
+                            <CostBreakdownSankey
+                                pricePerThousand={pricePerThousand}
+                                monthlyRequests={monthlyRequests}
+                                laborRate={laborRate}
+                                auditTime={auditTime}
+                                monoError={monoError}
+                                agenticError={agenticError}
+                                cacheHitRate={cacheHitRate}
+                                frontierMix={frontierMix}
+                                contractDiscount={contractDiscount}
+                            />
+                        </div>
                     )}
-                </AccordionStep>
+
+                    {activeArchLens === 'scenarios' && (
+                        <div className="grid grid-2" style={{ gap: '0.75rem', alignItems: 'start' }}>
+                            <BenchmarkMode
+                                setMonthlyRequests={setMonthlyRequests}
+                                setMonthlyTokens={setMonthlyTokens}
+                                setLaborRate={setLaborRate}
+                                setAuditTime={setAuditTime}
+                                setMonoError={setMonoError}
+                                setAgenticError={setAgenticError}
+                            />
+                            <ScenarioBuilder />
+                        </div>
+                    )}
+
+                    {activeArchLens === 'models' && (
+                        <ProviderComparison
+                            providers={providers}
+                            pricingSyncInfo={pricingSyncInfo}
+                            onRefreshPricing={() => syncPricing(true)}
+                            onApplyModelRate={(blendedRate, model) => {
+                                setSelectedModelId(model.id);
+                                setPricePerThousand(blendedRate);
+                            }}
+                        />
+                    )}
+
+                    {activeArchLens === 'brief' && <ProjectInfo />}
+
+                    {activeArchLens === 'trace' && (
+                        <div className="grid grid-2" style={{ gap: '0.75rem', alignItems: 'start' }}>
+                            <RunTrace />
+                            <Gamification
+                                monthlyTokens={monthlyTokens}
+                                monthlyRequests={monthlyRequests}
+                                pricePerThousand={pricePerThousand}
+                            />
+                        </div>
+                    )}
+                </div>
             </TabContent>
-
-            {/* Footer shown in Deep Dive tab to keep Executive Cockpit 1-page */}
-            {activeTab === 'technical' && (
-                <Footer>
-                    <FooterHeading>
-                        Ready to Deploy Your Future?
-                    </FooterHeading>
-                    <FooterText>
-                        Strategic Token &amp; Operational Labor Cost Optimization Modeling Engine. Designed for Management Consultants &amp; Senior Decision Makers.
-                    </FooterText>
-                </Footer>
-            )}
         </AppContainer>
     );
 }
