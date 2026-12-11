@@ -430,6 +430,14 @@ const TABS = [
 function App() {
     // LLM pricing list (dynamically updated via OpenRouter)
     const [providers, setProviders] = useState(staticFallbackProviders);
+    const [selectedModelId, setSelectedModelId] = useState(
+        staticFallbackProviders[0]?.models[0]?.id || ''
+    );
+    const [pricingSyncInfo, setPricingSyncInfo] = useState({
+        source: 'fallback',
+        syncedAt: null,
+        isSyncing: false,
+    });
     const [pricePerThousand, setPricePerThousand] = useState(defaultPricing.pricePerThousandTokens);
     const [monthlyRequests, setMonthlyRequests] = useState(150000);
     const [monthlyTokens, setMonthlyTokens] = useState(150000000);
@@ -456,18 +464,36 @@ function App() {
     const [selectedPresetId, setSelectedPresetId] = useState('credit_underwriting');
     const [activeTechStep, setActiveTechStep] = useState(1);
 
-    // Fetch dynamic pricing from OpenRouter API on mount
-    useEffect(() => {
-        fetchLatestPricing().then(data => {
-            if (data && data.length > 0) {
-                setProviders(data);
-                const openai = data.find(p => p.id === 'openai');
-                const gpt4oMini = openai?.models.find(m => m.id === 'gpt-4o-mini');
-                if (gpt4oMini) {
-                    setPricePerThousand(gpt4oMini.inputCostPer1M / 1000);
+    const syncPricing = async (forceRefresh = false) => {
+        if (forceRefresh) {
+            setPricingSyncInfo((prev) => ({ ...prev, isSyncing: true }));
+        }
+        const result = await fetchLatestPricing({ forceRefresh });
+        const nextProviders = result?.providers?.length ? result.providers : staticFallbackProviders;
+        setProviders(nextProviders);
+        setPricingSyncInfo({
+            source: result?.source || 'fallback',
+            syncedAt: result?.syncedAt || null,
+            isSyncing: false,
+        });
+
+        const allModels = nextProviders.flatMap((p) => p.models);
+        const existing = allModels.find((m) => m.id === selectedModelId);
+        const target = existing || allModels[0];
+        if (target) {
+            setSelectedModelId(target.id);
+            if (forceRefresh) {
+                const blendedPer1K = ((target.inputCostPer1M + target.outputCostPer1M) / 2) / 1000;
+                if (blendedPer1K > 0) {
+                    setPricePerThousand(parseFloat(blendedPer1K.toFixed(6)));
                 }
             }
-        });
+        }
+    };
+
+    // Fetch dynamic pricing and latest models from OpenRouter API on mount
+    useEffect(() => {
+        syncPricing(false);
     }, []);
 
     // Helper to calculate custom setup CapEx based on PM inputs
@@ -572,6 +598,14 @@ function App() {
                             onMonthlyTokensChange={setMonthlyTokens}
                             selectedPresetId={selectedPresetId}
                             onApplyPreset={handleApplyPreset}
+                            providers={providers}
+                            selectedModelId={selectedModelId}
+                            onSelectModel={(modelId, blendedRate) => {
+                                setSelectedModelId(modelId);
+                                setPricePerThousand(blendedRate);
+                            }}
+                            pricingSyncInfo={pricingSyncInfo}
+                            onRefreshPricing={() => syncPricing(true)}
                         />
                     </SidebarColumn>
 
@@ -799,7 +833,15 @@ function App() {
                                 <h4><Lightbulb size={16} /> Financial Planning Advisory</h4>
                                 While token price reductions contribute to margins, the true driver of enterprise NPV is operational capacity reclamation. Reclaiming auditor hours yields up to 90% of the calculated cumulative benefit, driving payback periods to under 4 months.
                             </CommentaryCard>
-                            <ProviderComparison providers={providers} />
+                            <ProviderComparison
+                                providers={providers}
+                                pricingSyncInfo={pricingSyncInfo}
+                                onRefreshPricing={() => syncPricing(true)}
+                                onApplyModelRate={(blendedRate, model) => {
+                                    setSelectedModelId(model.id);
+                                    setPricePerThousand(blendedRate);
+                                }}
+                            />
 
                             <Section style={{ marginTop: 'var(--spacing-md)' }}>
                                 <ExecDashboard

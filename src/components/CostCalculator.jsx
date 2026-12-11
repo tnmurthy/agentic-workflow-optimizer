@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import styled from 'styled-components';
-import { DollarSign, Clock, AlertTriangle, ShieldCheck, Cpu, Briefcase, Zap, Settings, ShieldAlert, BarChart, ChevronDown, ChevronUp, Database, MessageSquare, FileText, Sparkles } from 'lucide-react';
+import { DollarSign, Clock, AlertTriangle, ShieldCheck, Cpu, Briefcase, Zap, Settings, ShieldAlert, BarChart, ChevronDown, ChevronUp, Database, MessageSquare, FileText, Sparkles, RefreshCw } from 'lucide-react';
 import { monolithicTokens, agenticTotalTokens } from '../data/workflowData';
 import { calculateLaborSavings, calculateCostWithEngine, calculateCapEx, calculateOpEx, formatCurrency, formatNumber } from '../utils/calculations';
 
@@ -119,7 +119,12 @@ const CostCalculator = ({
     monthlyTokens,
     onMonthlyTokensChange,
     selectedPresetId,
-    onApplyPreset
+    onApplyPreset,
+    providers = [],
+    selectedModelId = '',
+    onSelectModel,
+    pricingSyncInfo,
+    onRefreshPricing
 }) => {
     const [showAdvanced, setShowAdvanced] = useState(false);
 
@@ -193,6 +198,71 @@ const CostCalculator = ({
                             Health (Claims)
                         </MiniPresetPill>
                     </PresetRow>
+
+                    {/* Section 0.5: Live Benchmark Model Selector */}
+                    {providers.length > 0 && (
+                        <>
+                            <SectionHeader style={{ justifyContent: 'space-between' }}>
+                                <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.3rem' }}>
+                                    <Cpu size={12} /> Benchmark Model ({pricingSyncInfo?.source === 'fallback' ? 'Baseline' : 'Live Sync'})
+                                </span>
+                                {onRefreshPricing && (
+                                    <button
+                                        type="button"
+                                        onClick={onRefreshPricing}
+                                        disabled={pricingSyncInfo?.isSyncing}
+                                        title="Sync latest models from OpenRouter"
+                                        style={{
+                                            background: 'transparent',
+                                            border: 'none',
+                                            color: 'var(--accent-primary)',
+                                            cursor: 'pointer',
+                                            display: 'inline-flex',
+                                            alignItems: 'center',
+                                            gap: '0.2rem',
+                                            fontSize: '0.68rem',
+                                            fontWeight: 700,
+                                            padding: 0,
+                                        }}
+                                    >
+                                        <RefreshCw size={10} />
+                                        {pricingSyncInfo?.isSyncing ? 'Syncing' : 'Refresh'}
+                                    </button>
+                                )}
+                            </SectionHeader>
+                            <select
+                                aria-label="Benchmark LLM Model"
+                                className="input"
+                                value={selectedModelId}
+                                onChange={(e) => {
+                                    const modelId = e.target.value;
+                                    for (const p of providers) {
+                                        const found = p.models.find((m) => m.id === modelId);
+                                        if (found) {
+                                            const blendedPer1K = ((found.inputCostPer1M + found.outputCostPer1M) / 2) / 1000;
+                                            if (onSelectModel) {
+                                                onSelectModel(found.id, parseFloat(blendedPer1K.toFixed(6)));
+                                            } else {
+                                                onPriceChange(parseFloat(blendedPer1K.toFixed(6)));
+                                            }
+                                            break;
+                                        }
+                                    }
+                                }}
+                                style={{ padding: '0.35rem 0.5rem', fontSize: '0.76rem', background: 'var(--bg-tertiary)', color: 'var(--text-primary)', border: '1px solid var(--glass-border)', borderRadius: 'var(--radius-sm)' }}
+                            >
+                                {providers.map((provider) => (
+                                    <optgroup key={provider.id} label={provider.name}>
+                                        {provider.models.map((model) => (
+                                            <option key={model.id} value={model.id}>
+                                                {model.name}{model.isNew ? ' ★' : ''} (${model.inputCostPer1M}/1M in · ${model.outputCostPer1M}/1M out)
+                                            </option>
+                                        ))}
+                                    </optgroup>
+                                ))}
+                            </select>
+                        </>
+                    )}
 
                     {/* Section 1: Core Strategic Levers */}
                     <SectionHeader>
