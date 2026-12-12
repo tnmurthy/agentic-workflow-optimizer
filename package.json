@@ -1,5 +1,5 @@
 {
-  "name": "token-kalc",
+  "name": "agentic-workflow-optimizer",
   "private": true,
   "version": "1.0.0",
   "type": "module",
@@ -7,11 +7,12 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "predeploy": "npm run build",
-    "deploy": "gh-pages -d dist",
-    "test": "npx vitest"
+    "test": "vitest",
+    "test:ci": "vitest --run"
   },
   "dependencies": {
+    "@fontsource-variable/inter": "^5.3.1",
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
     "chart.js": "^4.4.0",
     "framer-motion": "^10.16.0",
     "gpt-tokenizer": "^2.1.1",
@@ -32,9 +33,11 @@
     "@types/react": "^18.2.43",
     "@types/react-dom": "^18.2.17",
     "@vitejs/plugin-react": "^4.2.1",
-    "gh-pages": "^6.3.0",
     "jsdom": "^23.0.1",
     "vite": "^5.0.8",
     "vitest": "^1.1.0"
+  },
+  "engines": {
+    "node": ">=20"
   }
 }

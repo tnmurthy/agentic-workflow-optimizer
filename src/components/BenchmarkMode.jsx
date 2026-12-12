@@ -267,7 +267,7 @@ const BenchmarkMode = ({
 
                             <div style={{
                                 padding: '0.75rem',
-                                background: 'rgba(2, 132, 199, 0.08)',
+                                background: 'rgba(129, 140, 248, 0.08)',
                                 border: '1px dashed var(--accent-primary)',
                                 borderRadius: 'var(--radius-md)',
                                 fontSize: '0.85rem',

@@ -52,7 +52,7 @@ const PillBtn = styled.button`
     align-items: center;
     gap: 0.3rem;
     padding: 0.28rem 0.6rem;
-    font-size: 0.72rem;
+    font-size: 0.75rem;
     font-weight: 700;
     border-radius: var(--radius-sm);
     border: 1px solid ${({ $active }) => ($active ? 'var(--accent-primary)' : 'var(--glass-border)')};
@@ -82,7 +82,7 @@ const MiniStat = styled.div`
     text-align: center;
 
     .label {
-        font-size: 0.68rem;
+        font-size: 0.75rem;
         text-transform: uppercase;
         letter-spacing: 0.04em;
         color: ${({ $labelColor }) => $labelColor || 'var(--text-secondary)'};
@@ -299,7 +299,7 @@ const ScenarioBuilder = ({ onApplyScenario }) => {
                         type="button"
                         className="btn btn-secondary"
                         onClick={addAgent}
-                        style={{ padding: '0.35rem 0.65rem', fontSize: '0.74rem', gap: '0.25rem' }}
+                        style={{ padding: '0.35rem 0.65rem', fontSize: '0.75rem', gap: '0.25rem' }}
                     >
                         <Plus size={13} />
                         Add Agent
@@ -364,7 +364,7 @@ const ScenarioBuilder = ({ onApplyScenario }) => {
                                     onChange={(e) => updateAgent(agent.id, 'tokens', parseInt(e.target.value, 10) || 10)}
                                     style={{ flex: 1, accentColor: agent.color, cursor: 'pointer' }}
                                 />
-                                <span style={{ fontSize: '0.74rem', fontWeight: 700, minWidth: '42px', textAlign: 'right', fontVariantNumeric: 'tabular-nums', color: 'var(--text-primary)' }}>
+                                <span style={{ fontSize: '0.75rem', fontWeight: 700, minWidth: '42px', textAlign: 'right', fontVariantNumeric: 'tabular-nums', color: 'var(--text-primary)' }}>
                                     {agent.tokens}t
                                 </span>
                             </div>
@@ -395,7 +395,7 @@ const ScenarioBuilder = ({ onApplyScenario }) => {
                         type="button"
                         className="btn btn-primary"
                         onClick={saveScenario}
-                        style={{ padding: '0.38rem 0.75rem', fontSize: '0.76rem', gap: '0.3rem' }}
+                        style={{ padding: '0.38rem 0.75rem', fontSize: '0.78rem', gap: '0.3rem' }}
                     >
                         <Save size={13} />
                         Save Scenario
@@ -404,7 +404,7 @@ const ScenarioBuilder = ({ onApplyScenario }) => {
                         type="button"
                         className="btn btn-secondary"
                         onClick={resetToDefault}
-                        style={{ padding: '0.38rem 0.75rem', fontSize: '0.76rem', gap: '0.3rem' }}
+                        style={{ padding: '0.38rem 0.75rem', fontSize: '0.78rem', gap: '0.3rem' }}
                     >
                         <RotateCcw size={13} />
                         Reset

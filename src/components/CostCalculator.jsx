@@ -10,43 +10,50 @@ const FormContainer = styled.div`
     gap: 0.4rem;
 `;
 
-const SectionHeader = styled.h3`
-    font-size: 0.78rem;
-    color: var(--accent-secondary);
+const SectionHeader = styled.h3.attrs({ className: 'section-label' })`
+    font-size: var(--fs-xs);
+    font-weight: 700;
+    color: var(--text-secondary);
     text-transform: uppercase;
-    letter-spacing: 0.05em;
-    margin-top: 0.35rem;
-    margin-bottom: 0.15rem;
+    letter-spacing: 0.08em;
+    margin-top: 0.6rem;
+    margin-bottom: 0.25rem;
     display: flex;
     align-items: center;
-    gap: 0.3rem;
+    gap: 0.4rem;
     border-bottom: 1px solid var(--glass-border);
-    padding-bottom: 0.15rem;
+    padding-bottom: 0.3rem;
+
+    svg { color: var(--accent-primary); flex-shrink: 0; }
 `;
 
 const PresetRow = styled.div`
-    display: flex;
-    gap: 0.25rem;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.35rem;
     width: 100%;
     margin-bottom: 0.25rem;
 `;
 
 const MiniPresetPill = styled.button`
-    flex: 1;
+    min-width: 0;
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 0.25rem;
-    padding: 0.35rem 0.4rem;
-    font-size: 0.72rem;
+    gap: 0.2rem;
+    padding: 0.45rem 0.3rem;
+    font-size: var(--fs-xs);
     font-weight: 700;
+    line-height: 1.2;
+    text-align: center;
     border-radius: var(--radius-sm);
     border: 1px solid ${({ $active }) => $active ? 'var(--accent-primary)' : 'var(--glass-border)'};
-    background: ${({ $active }) => $active ? 'rgba(2, 132, 199, 0.08)' : 'transparent'};
+    background: ${({ $active }) => $active ? 'rgba(129, 140, 248, 0.08)' : 'transparent'};
     color: ${({ $active }) => $active ? 'var(--accent-primary)' : 'var(--text-secondary)'};
     cursor: pointer;
     transition: all var(--transition-base);
-    white-space: nowrap;
+    white-space: normal;
 
     &:hover {
         background: rgba(255, 255, 255, 0.02);
@@ -220,7 +227,7 @@ const CostCalculator = ({
                                             display: 'inline-flex',
                                             alignItems: 'center',
                                             gap: '0.2rem',
-                                            fontSize: '0.68rem',
+                                            fontSize: '0.75rem',
                                             fontWeight: 700,
                                             padding: 0,
                                         }}
@@ -249,7 +256,7 @@ const CostCalculator = ({
                                         }
                                     }
                                 }}
-                                style={{ padding: '0.35rem 0.5rem', fontSize: '0.76rem', background: 'var(--bg-tertiary)', color: 'var(--text-primary)', border: '1px solid var(--glass-border)', borderRadius: 'var(--radius-sm)' }}
+                                style={{ padding: '0.35rem 0.5rem', fontSize: '0.78rem', background: 'var(--bg-tertiary)', color: 'var(--text-primary)', border: '1px solid var(--glass-border)', borderRadius: 'var(--radius-sm)' }}
                             >
                                 {providers.map((provider) => (
                                     <optgroup key={provider.id} label={provider.name}>
@@ -341,7 +348,7 @@ const CostCalculator = ({
                             }}>
                                 <AdvancedGrid>
                                     <div className="input-group" style={{ marginBottom: 0 }}>
-                                        <label className="input-label" data-tooltip="Standard input pricing per thousand tokens of the primary LLM model." style={{ fontSize: '0.7rem', marginBottom: '0.1rem', textDecoration: 'underline dotted var(--accent-primary)' }}>Base Model Price</label>
+                                        <label className="input-label" data-tooltip="Standard input pricing per thousand tokens of the primary LLM model." style={{ fontSize: '0.75rem', marginBottom: '0.1rem', textDecoration: 'underline dotted var(--accent-primary)' }}>Base Model Price</label>
                                         <input
                                             type="number"
                                             className="input"
@@ -353,7 +360,7 @@ const CostCalculator = ({
                                         />
                                     </div>
                                     <div className="input-group" style={{ marginBottom: 0 }}>
-                                        <label className="input-label" data-tooltip="Estimated percentage of inputs served immediately by semantic caching." style={{ fontSize: '0.7rem', marginBottom: '0.1rem', textDecoration: 'underline dotted var(--accent-primary)' }}>Cache Hit Rate (%)</label>
+                                        <label className="input-label" data-tooltip="Estimated percentage of inputs served immediately by semantic caching." style={{ fontSize: '0.75rem', marginBottom: '0.1rem', textDecoration: 'underline dotted var(--accent-primary)' }}>Cache Hit Rate (%)</label>
                                         <input
                                             type="number"
                                             className="input"
@@ -365,7 +372,7 @@ const CostCalculator = ({
                                         />
                                     </div>
                                     <div className="input-group" style={{ marginBottom: 0 }}>
-                                        <label className="input-label" data-tooltip="Percentage of sub-steps routed to premium models vs. lower-cost utility models." style={{ fontSize: '0.7rem', marginBottom: '0.1rem', textDecoration: 'underline dotted var(--accent-primary)' }}>Frontier Mix (%)</label>
+                                        <label className="input-label" data-tooltip="Percentage of sub-steps routed to premium models vs. lower-cost utility models." style={{ fontSize: '0.75rem', marginBottom: '0.1rem', textDecoration: 'underline dotted var(--accent-primary)' }}>Frontier Mix (%)</label>
                                         <input
                                             type="number"
                                             className="input"
@@ -377,7 +384,7 @@ const CostCalculator = ({
                                         />
                                     </div>
                                     <div className="input-group" style={{ marginBottom: 0 }}>
-                                        <label className="input-label" data-tooltip="Average minutes spent by a human auditor reviewing a single failed request." style={{ fontSize: '0.7rem', marginBottom: '0.1rem', textDecoration: 'underline dotted var(--accent-primary)' }}>Audit Mins/Error</label>
+                                        <label className="input-label" data-tooltip="Average minutes spent by a human auditor reviewing a single failed request." style={{ fontSize: '0.75rem', marginBottom: '0.1rem', textDecoration: 'underline dotted var(--accent-primary)' }}>Audit Mins/Error</label>
                                         <input
                                             type="number"
                                             className="input"
@@ -388,7 +395,7 @@ const CostCalculator = ({
                                         />
                                     </div>
                                     <div className="input-group" style={{ marginBottom: 0 }}>
-                                        <label className="input-label" data-tooltip="Estimated failure rate of standard single-prompt monolithic pipelines." style={{ fontSize: '0.7rem', marginBottom: '0.1rem', textDecoration: 'underline dotted var(--accent-primary)' }}>Mono Error (%)</label>
+                                        <label className="input-label" data-tooltip="Estimated failure rate of standard single-prompt monolithic pipelines." style={{ fontSize: '0.75rem', marginBottom: '0.1rem', textDecoration: 'underline dotted var(--accent-primary)' }}>Mono Error (%)</label>
                                         <input
                                             type="number"
                                             className="input"
@@ -400,7 +407,7 @@ const CostCalculator = ({
                                         />
                                     </div>
                                     <div className="input-group" style={{ marginBottom: 0 }}>
-                                        <label className="input-label" data-tooltip="Targeted failure rate of the multi-agent self-correcting validation system." style={{ fontSize: '0.7rem', marginBottom: '0.1rem', textDecoration: 'underline dotted var(--accent-primary)' }}>Agentic Error (%)</label>
+                                        <label className="input-label" data-tooltip="Targeted failure rate of the multi-agent self-correcting validation system." style={{ fontSize: '0.75rem', marginBottom: '0.1rem', textDecoration: 'underline dotted var(--accent-primary)' }}>Agentic Error (%)</label>
                                         <input
                                             type="number"
                                             className="input"
@@ -412,7 +419,7 @@ const CostCalculator = ({
                                         />
                                     </div>
                                     <div className="input-group" style={{ marginBottom: 0 }}>
-                                        <label className="input-label" data-tooltip="Number of full-time developers allocated to build the agentic pipeline." style={{ fontSize: '0.7rem', marginBottom: '0.1rem', textDecoration: 'underline dotted var(--accent-primary)' }}>Dev Build FTEs</label>
+                                        <label className="input-label" data-tooltip="Number of full-time developers allocated to build the agentic pipeline." style={{ fontSize: '0.75rem', marginBottom: '0.1rem', textDecoration: 'underline dotted var(--accent-primary)' }}>Dev Build FTEs</label>
                                         <input
                                             type="number"
                                             className="input"
@@ -423,7 +430,7 @@ const CostCalculator = ({
                                         />
                                     </div>
                                     <div className="input-group" style={{ marginBottom: 0 }}>
-                                        <label className="input-label" data-tooltip="Duration of the initial design, development, and testing phases." style={{ fontSize: '0.7rem', marginBottom: '0.1rem', textDecoration: 'underline dotted var(--accent-primary)' }}>Build Weeks</label>
+                                        <label className="input-label" data-tooltip="Duration of the initial design, development, and testing phases." style={{ fontSize: '0.75rem', marginBottom: '0.1rem', textDecoration: 'underline dotted var(--accent-primary)' }}>Build Weeks</label>
                                         <input
                                             type="number"
                                             className="input"
@@ -434,7 +441,7 @@ const CostCalculator = ({
                                         />
                                     </div>
                                     <div className="input-group" style={{ marginBottom: 0 }}>
-                                        <label className="input-label" data-tooltip="Average hourly contractor rate for development personnel." style={{ fontSize: '0.7rem', marginBottom: '0.1rem', textDecoration: 'underline dotted var(--accent-primary)' }}>Contractor Rate</label>
+                                        <label className="input-label" data-tooltip="Average hourly contractor rate for development personnel." style={{ fontSize: '0.75rem', marginBottom: '0.1rem', textDecoration: 'underline dotted var(--accent-primary)' }}>Contractor Rate</label>
                                         <input
                                             type="number"
                                             className="input"
@@ -445,7 +452,7 @@ const CostCalculator = ({
                                         />
                                     </div>
                                     <div className="input-group" style={{ marginBottom: 0 }}>
-                                        <label className="input-label" data-tooltip="Annual software support, testing, and operations overhead as a % of initial CapEx." style={{ fontSize: '0.7rem', marginBottom: '0.1rem', textDecoration: 'underline dotted var(--accent-primary)' }}>Maintenance (%)</label>
+                                        <label className="input-label" data-tooltip="Annual software support, testing, and operations overhead as a % of initial CapEx." style={{ fontSize: '0.75rem', marginBottom: '0.1rem', textDecoration: 'underline dotted var(--accent-primary)' }}>Maintenance (%)</label>
                                         <input
                                             type="number"
                                             className="input"
@@ -476,7 +483,7 @@ const CostCalculator = ({
                         <span>Net Monthly Savings:</span>
                         <span>{formatCurrency(totalMonthlyNetSavings)}</span>
                     </div>
-                    <div style={{ fontSize: '0.7rem', opacity: 0.9, marginTop: '0.1rem', textAlign: 'right' }}>
+                    <div style={{ fontSize: '0.75rem', opacity: 0.9, marginTop: '0.1rem', textAlign: 'right' }}>
                         Annual: {formatCurrency(totalMonthlyNetSavings * 12)}/yr | CapEx: {formatCurrency(capEx)}
                     </div>
                 </div>

@@ -169,7 +169,7 @@ const ProviderComparison = ({
                                         </h4>
                                         {model.isNew && (
                                             <span style={{
-                                                fontSize: '0.62rem',
+                                                fontSize: '0.75rem',
                                                 fontWeight: 800,
                                                 letterSpacing: '0.06em',
                                                 padding: '0.12rem 0.4rem',
@@ -336,7 +336,7 @@ const ProviderComparison = ({
                                                 {model.isNew && (
                                                     <span style={{
                                                         marginLeft: '0.45rem',
-                                                        fontSize: '0.62rem',
+                                                        fontSize: '0.75rem',
                                                         fontWeight: 700,
                                                         padding: '0.1rem 0.35rem',
                                                         borderRadius: '9999px',

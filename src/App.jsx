@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, lazy, Suspense } from 'react';
 import styled from 'styled-components';
 import { LayoutDashboard, Cpu, Database, MessageSquare, FileText, Sparkles, Presentation, ChevronDown, ChevronUp, Lightbulb } from 'lucide-react';
 import Header from './components/Header';
@@ -11,8 +11,8 @@ import TokenizerInput from './components/TokenizerInput';
 import ProviderComparison from './components/ProviderComparison';
 import ExportTools from './components/ExportTools';
 import Gamification from './components/Gamification';
-import AboutModal from './components/AboutModal';
-import ProjectInfo from './components/ProjectInfo';
+const AboutModal = lazy(() => import('./components/AboutModal'));
+const ProjectInfo = lazy(() => import('./components/ProjectInfo'));
 import TokenFlowSankey from './components/TokenFlowSankey';
 import CostBreakdownSankey from './components/CostBreakdownSankey';
 import AgenticFlywheel from './components/AgenticFlywheel';
@@ -20,7 +20,7 @@ import BowtieDiagram from './components/BowtieDiagram';
 import TcoWaterfall from './components/TcoWaterfall';
 import SelfHealingFunnel from './components/SelfHealingFunnel';
 import RunTrace from './components/RunTrace';
-import PresentationDeck from './components/PresentationDeck';
+const PresentationDeck = lazy(() => import('./components/PresentationDeck'));
 import BenchmarkMode from './components/BenchmarkMode';
 import ScenarioBuilder from './components/ScenarioBuilder';
 import { Toaster, toast } from 'react-hot-toast';
@@ -241,7 +241,7 @@ const VerdictStrip = styled.div`
     background: rgba(16, 185, 129, 0.08);
     border: 1px solid rgba(16, 185, 129, 0.22);
     border-left: 3px solid var(--accent-success);
-    font-size: 0.76rem;
+    font-size: 0.78rem;
     color: var(--text-secondary);
     display: flex;
     align-items: center;
@@ -276,7 +276,7 @@ const PresetButton = styled.button`
     padding: var(--spacing-sm);
     border: 1px solid ${({ $active }) => $active ? 'var(--accent-primary)' : 'transparent'};
     border-radius: var(--radius-md);
-    background: ${({ $active }) => $active ? 'rgba(2, 132, 199, 0.08)' : 'transparent'};
+    background: ${({ $active }) => $active ? 'rgba(129, 140, 248, 0.08)' : 'transparent'};
     color: var(--text-primary);
     cursor: pointer;
     transition: all var(--transition-base);
@@ -308,7 +308,7 @@ const PresetButton = styled.button`
     }
 
     .desc {
-        font-size: 0.72rem;
+        font-size: 0.75rem;
         color: var(--text-secondary);
         margin-top: 0.15rem;
         line-height: 1.35;
@@ -350,10 +350,10 @@ const TechStepBadge = styled.span`
     text-transform: uppercase;
     padding: 0.2rem 0.6rem;
     border-radius: var(--radius-sm);
-    background: rgba(2, 132, 199, 0.1);
+    background: rgba(129, 140, 248, 0.1);
     color: var(--accent-primary);
     margin-bottom: 0.5rem;
-    border: 1px solid rgba(2, 132, 199, 0.2);
+    border: 1px solid rgba(129, 140, 248, 0.2);
 `;
 
 const NarrativeConnector = styled.div`
@@ -407,7 +407,7 @@ const AccordionStep = styled.div`
     box-shadow: var(--shadow-sm);
 
     &:hover {
-        border-color: rgba(2, 132, 199, 0.25);
+        border-color: rgba(129, 140, 248, 0.25);
         box-shadow: var(--shadow-md);
     }
 `;
@@ -598,11 +598,13 @@ function App() {
     return (
         <AppContainer className="container">
             <Toaster position="top-right" />
-            <AboutModal isOpen={isAboutOpen} onClose={() => setIsAboutOpen(false)} />
+            <Suspense fallback={null}>
+                {isAboutOpen && <AboutModal isOpen={isAboutOpen} onClose={() => setIsAboutOpen(false)} />}
+            </Suspense>
             
             {/* Presentation Mode Slideshow overlay */}
             {isPresentationOpen && (
-                <PresentationDeck
+                <Suspense fallback={null}><PresentationDeck
                     isOpen={isPresentationOpen}
                     onClose={() => setIsPresentationOpen(false)}
                     pricePerThousand={pricePerThousand}
@@ -617,7 +619,7 @@ function App() {
                     frontierMix={frontierMix}
                     contractDiscount={contractDiscount}
                     maintenancePercent={maintenancePercent}
-                />
+                /></Suspense>
             )}
 
             {/* Compact Single-Row Executive Header */}
@@ -966,7 +968,7 @@ function App() {
                         />
                     )}
 
-                    {activeArchLens === 'brief' && <ProjectInfo />}
+                    {activeArchLens === 'brief' && <Suspense fallback={<div className="card" style={{ padding: 'var(--spacing-lg)' }}>Loading brief…</div>}><ProjectInfo /></Suspense>}
 
                     {activeArchLens === 'trace' && (
                         <div className="grid grid-2" style={{ gap: '0.75rem', alignItems: 'start' }}>

@@ -1,7 +1,5 @@
 import React from 'react';
 import { Download, FileText, Table } from 'lucide-react';
-import { jsPDF } from 'jspdf';
-import html2canvas from 'html2canvas';
 import { monolithicTokens, agenticTotalTokens } from '../data/workflowData';
 import { calculateLaborSavings, calculateNPV, calculatePaybackPeriod, calculateCostWithEngine, calculateOpEx, formatCurrency, formatNumber } from '../utils/calculations';
 
@@ -180,6 +178,7 @@ const ExportTools = ({
       `;
 
             // Convert to canvas
+            const [{ default: html2canvas }, { jsPDF }] = await Promise.all([import('html2canvas'), import('jspdf')]);
             const canvas = await html2canvas(exportContainer, {
                 scale: 2,
                 useCORS: true,

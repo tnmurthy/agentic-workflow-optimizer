@@ -17,7 +17,7 @@ const Overlay = styled.div`
     display: flex;
     flex-direction: column;
     color: #f8fafc;
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-family: var(--font-sans);
 `;
 
 const DeckHeader = styled.header`
@@ -590,8 +590,8 @@ const PresentationDeck = ({
                             <div style={{
                                 marginTop: '2rem',
                                 padding: '1rem',
-                                background: 'rgba(2, 132, 199, 0.08)',
-                                border: '1px solid rgba(2, 132, 199, 0.2)',
+                                background: 'rgba(129, 140, 248, 0.08)',
+                                border: '1px solid rgba(129, 140, 248, 0.2)',
                                 borderRadius: 'var(--radius-md)',
                                 display: 'flex',
                                 alignItems: 'center',

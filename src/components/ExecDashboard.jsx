@@ -5,17 +5,17 @@ import {
     BarChart2, ArrowRight, CheckCircle, AlertCircle, Lightbulb, Presentation, Percent
 } from 'lucide-react';
 import { monolithicTokens, agenticTotalTokens } from '../data/workflowData';
-import { calculateLaborSavings, calculateNPV, calculatePaybackPeriod, calculateCostWithEngine, calculateOpEx, formatCurrency, formatNumber } from '../utils/calculations';
+import { calculateLaborSavings, calculateNPV, calculatePaybackPeriod, calculateCostWithEngine, calculateOpEx, formatCurrency, formatCompactCurrency, formatNumber } from '../utils/calculations';
 
 /* ── Styled Components ─────────────────────────────────── */
 
 const DashboardCard = styled.div`
     margin-top: var(--spacing-xl);
-    border: 2px solid rgba(2, 132, 199, 0.2);
+    border: 2px solid rgba(129, 140, 248, 0.2);
 `;
 
 const SectionLabel = styled.p`
-    font-size: 0.7rem;
+    font-size: 0.75rem;
     font-weight: 700;
     letter-spacing: 0.12em;
     text-transform: uppercase;
@@ -72,13 +72,13 @@ const HighlightBox = styled.div`
             ? 'rgba(16, 185, 129, 0.08)'
             : $variant === 'warning'
             ? 'rgba(245, 158, 11, 0.08)'
-            : 'rgba(2, 132, 199, 0.08)'};
+            : 'rgba(129, 140, 248, 0.08)'};
     border: 1px solid ${({ $variant }) =>
         $variant === 'success'
             ? 'rgba(16, 185, 129, 0.25)'
             : $variant === 'warning'
             ? 'rgba(245, 158, 11, 0.25)'
-            : 'rgba(2, 132, 199, 0.25)'};
+            : 'rgba(129, 140, 248, 0.25)'};
     border-radius: var(--radius-md);
     padding: var(--spacing-md);
 `;
@@ -106,7 +106,7 @@ const BulletList = styled.ul`
 
 const PhaseBadge = styled.span`
     display: inline-block;
-    font-size: 0.7rem;
+    font-size: 0.75rem;
     font-weight: 700;
     letter-spacing: 0.05em;
     padding: 0.15rem 0.6rem;
@@ -248,6 +248,7 @@ const ExecDashboard = ({
         {
             icon: <DollarSign size={20} />,
             value: formatCurrency(totalAnnualNetSavings),
+            raw: totalAnnualNetSavings,
             label: 'Total Annualized Net Savings',
             sub: `Direct Token Cost: ${formatCurrency(monthlyTokenSavings * 12)} | Labor Reclamation: ${formatCurrency(laborSavingsObj.monthlySavings * 12)} (Net of OpEx: -${formatCurrency(monthlyMaintenanceOpEx * 12)}/yr)`,
             color: 'var(--accent-success)',
@@ -256,6 +257,7 @@ const ExecDashboard = ({
         {
             icon: <TrendingDown size={20} />,
             value: formatCurrency(npv),
+            raw: npv,
             label: '5-Year Net Present Value (NPV)',
             sub: 'Cumulative economic value generated, discounted at a standard 10% cost of capital (CapEx & OpEx included).',
             color: 'var(--accent-primary)',
@@ -266,7 +268,7 @@ const ExecDashboard = ({
             value: paybackPeriod === 999 ? 'N/A' : `${paybackPeriod} Mo`,
             label: 'Payback Period',
             sub: `Capital recovery timeframe for the initial ${formatCurrency(implCost)} setup investment (CapEx).`,
-            color: 'var(--accent-secondary)',
+            color: 'var(--accent-info)',
             tooltip: 'Time required to recover the initial developer setup CapEx through monthly operational net savings.'
         },
         {
@@ -282,7 +284,7 @@ const ExecDashboard = ({
             value: `${(monoError - agenticError).toFixed(0)}%`,
             label: 'System Accuracy Gain',
             sub: `Lowers failure rates from ${monoError}% to ${agenticError}% via automated compliance and schema validation loops.`,
-            color: '#7C3AED',
+            color: 'var(--accent-secondary)',
             tooltip: 'Absolute decrease in output error rates by replacing monolithic prompts with self-correcting agent validation.'
         },
         {
@@ -290,7 +292,7 @@ const ExecDashboard = ({
             value: `${formatNumber(Math.round(hoursSavedAnnually))} Hrs`,
             label: 'Operational Capacity Reclaimed',
             sub: 'Burdened auditor hours redirected from manual review to core operations annually.',
-            color: 'var(--accent-danger)',
+            color: 'var(--accent-pink)',
             tooltip: 'Auditor inspection hours saved annually from automated JSON/schema validations repairing output faults.'
         },
     ];
@@ -313,7 +315,7 @@ const ExecDashboard = ({
                 marginBottom: '0.6rem',
             }}>
                 {kpis.map((kpi, i) => (
-                    <div key={i} data-tooltip={kpi.tooltip} style={{
+                    <div key={i} data-tooltip={kpi.tooltip} title={kpi.raw !== undefined ? kpi.value : undefined} style={{
                         background: 'var(--bg-card)',
                         border: '1px solid var(--glass-border)',
                         borderLeft: `3px solid ${kpi.color}`,
@@ -323,14 +325,14 @@ const ExecDashboard = ({
                         flexDirection: 'column',
                         gap: '0.12rem',
                     }}>
-                        <div style={{ color: kpi.color, display: 'flex', alignItems: 'center', gap: '0.3rem', fontSize: '0.7rem' }}>
+                        <div style={{ color: kpi.color, display: 'flex', alignItems: 'flex-start', gap: '0.3rem', fontSize: 'var(--fs-xs)', minHeight: '2.1em' }}>
                             {kpi.icon && React.cloneElement(kpi.icon, { size: 12 })}
                             <span style={{ fontWeight: 700, color: 'var(--text-secondary)', textTransform: 'uppercase', letterSpacing: '0.03em' }}>{kpi.label}</span>
                         </div>
-                        <div style={{ fontSize: '1.28rem', fontWeight: 800, color: kpi.color, lineHeight: 1.08 }}>
-                            {kpi.value}
+                        <div data-numeric style={{ fontSize: 'var(--fs-xl)', fontWeight: 800, color: kpi.color, lineHeight: 1.1, letterSpacing: '-0.01em' }}>
+                            {kpi.raw !== undefined ? formatCompactCurrency(kpi.raw) : kpi.value}
                         </div>
-                        <div style={{ fontSize: '0.67rem', color: 'var(--text-muted)', lineHeight: 1.15, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                        <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', lineHeight: 1.15, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                             {compactSubs[i]}
                         </div>
                     </div>
