@@ -14,7 +14,7 @@ const TokenizerCard = styled.div`
     .input-group {
         textarea {
             resize: vertical;
-            font-family: monospace;
+            font-family: var(--font-mono);
             font-size: 0.9rem;
         }
 
@@ -341,7 +341,7 @@ Please analyze the proposed Saga implementation for potential failure scenarios,
                 <div className="flex items-center gap-sm">
                     <Sparkles size={24} style={{ color: 'var(--accent-primary)' }} />
                     <div>
-                        <h2>Step 1: Agentic Breakdown (Decomposition)</h2>
+                        <h2>Agentic Breakdown (Decomposition)</h2>
                         <p>Paste your prompt to see real-time token analysis</p>
                     </div>
                 </div>

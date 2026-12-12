@@ -134,7 +134,7 @@ const DiagramContainer = styled.div`
     
     .node .label {
         color: var(--text-primary);
-        font-family: 'Inter', sans-serif;
+        font-family: var(--font-sans);
     }
 
     .edgePath .path {
@@ -143,7 +143,7 @@ const DiagramContainer = styled.div`
     }
 
     .cluster rect {
-        fill: rgba(2, 132, 199, 0.05);
+        fill: rgba(129, 140, 248, 0.05);
         stroke: var(--accent-primary);
         stroke-dasharray: 4;
     }
@@ -180,6 +180,34 @@ flowchart TB
 const LogicFlow = () => {
     const chartRef = useRef(null);
 
+    const diagramDefinition = `
+flowchart TB
+  P["Prompt (User input)"] --> T["Tokenization (tokenize to t001..t120)"]
+  T --> TOK["Tokens Pool (t001..t120)"]
+
+  %% Distribution
+  TOK --> A1["Agent 1 (t001..t040)"]
+  TOK --> A2["Agent 2 (t041..t080)"]
+  TOK --> A3["Agent 3 (t081..t120)"]
+
+  %% Agent processing outputs
+  A1 --> AP1["Agent 1 Processing (consumes t001..t040)"]
+  A2 --> AP2["Agent 2 Processing (consumes t041..t080)"]
+  A3 --> AP3["Agent 3 Processing (consumes t081..t120)"]
+
+  %% Optional feedback loops
+  AP1 -->|"Feedback if confidence is low"| TOK
+  AP2 -->|"Cost-optimize / truncate"| TOK
+
+  %% Aggregation and finalization
+  AP1 --> AGG["Aggregation & Recomposition"]
+  AP2 --> AGG
+  AP3 --> AGG
+
+  AGG --> FINAL["Final Response Assembly"]
+  FINAL --> OUT["Output to user (30 tokens)"]
+    `;
+
     useEffect(() => {
         mermaid.initialize({
             startOnLoad: false,
@@ -192,22 +220,26 @@ const LogicFlow = () => {
                 secondaryColor: '#F8FAFC',
                 tertiaryColor: '#FFFFFF',
             },
-            fontFamily: 'Inter'
+            fontFamily: 'Inter Variable, Inter, system-ui, sans-serif'
         });
 
-        const renderDiagram = async () => {
+        const renderChart = async () => {
             if (chartRef.current) {
                 try {
-                    const { svg } = await mermaid.render('workflow-pipeline-diagram', PIPELINE_DIAGRAM.trim());
-                    chartRef.current.innerHTML = svg;
+                    chartRef.current.innerHTML = '';
+                    const uniqueId = `mermaid-chart-${Math.floor(Math.random() * 100000)}`;
+                    const { svg } = await mermaid.render(uniqueId, diagramDefinition);
+                    if (chartRef.current) {
+                        chartRef.current.innerHTML = svg;
+                    }
                 } catch (error) {
-                    console.error('Mermaid render error:', error);
+                    console.error('Failed to render mermaid chart:', error);
                 }
             }
         };
 
-        renderDiagram();
-    }, []);
+        renderChart();
+    }, [diagramDefinition]);
 
     return (
         <Container>
@@ -242,7 +274,7 @@ const LogicFlow = () => {
                 </LogicCard>
 
                 <LogicCard>
-                    <div className="icon-wrapper" style={{ background: 'rgba(2, 132, 199, 0.1)', color: 'var(--accent-primary)' }}>
+                    <div className="icon-wrapper" style={{ background: 'rgba(129, 140, 248, 0.1)', color: 'var(--accent-primary)' }}>
                         <GitBranch size={24} />
                     </div>
                     <h4>The Method (Process)</h4>
@@ -260,9 +292,7 @@ const LogicFlow = () => {
 
             {/* Detailed Diagram */}
             <h3 className="text-center mb-md">Visualizing the Pipeline</h3>
-            <DiagramContainer ref={chartRef}>
-                {diagramDefinition}
-            </DiagramContainer>
+            <DiagramContainer ref={chartRef} />
         </Container>
     );
 };

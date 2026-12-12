@@ -23,6 +23,8 @@ ChartJS.register(
     Legend
 );
 
+ChartJS.defaults.font.family = "'Inter Variable', 'Inter', system-ui, -apple-system, sans-serif";
+
 const Badge = styled.div`
     font-size: 1.25rem;
     padding: 0.75rem 1.5rem;
@@ -53,6 +55,7 @@ const SavedStatLabel = styled(StatLabel)`
 `;
 
 const StatValue = styled.p`
+    font-variant-numeric: tabular-nums;
     font-size: 2rem;
     font-weight: bold;
     margin-bottom: 0;
@@ -118,7 +121,7 @@ const TokenComparison = () => {
                 backgroundColor: 'rgba(15, 23, 42, 0.92)',
                 titleColor: '#fff',
                 bodyColor: '#CBD5E1',
-                borderColor: 'rgba(2, 132, 199, 0.4)',
+                borderColor: 'rgba(129, 140, 248, 0.4)',
                 borderWidth: 1,
                 padding: 12,
                 displayColors: true,
@@ -131,7 +134,7 @@ const TokenComparison = () => {
                     color: 'rgba(71, 85, 105, 0.12)',
                 },
                 ticks: {
-                    color: '#475569',
+                    color: '#A7B3C6',
                 },
             },
             x: {
@@ -139,7 +142,7 @@ const TokenComparison = () => {
                     color: 'rgba(71, 85, 105, 0.12)',
                 },
                 ticks: {
-                    color: '#475569',
+                    color: '#A7B3C6',
                 },
             },
         },
@@ -184,25 +187,25 @@ const TokenComparison = () => {
                 </div>
 
                 {/* Stats */}
-                <div className="grid grid-3 gap-md mt-lg">
+                <div className="stat-grid stat-grid--3 mt-lg">
                     <Stat>
                         <StatLabel>Monolithic</StatLabel>
                         <MonolithicStatValue>
-                            {monolithicTokens}
+                            {monolithicTokens.toLocaleString('en-US')}
                         </MonolithicStatValue>
                     </Stat>
 
                     <Stat>
                         <StatLabel>Agentic</StatLabel>
                         <AgenticStatValue>
-                            {agenticTotalTokens}
+                            {agenticTotalTokens.toLocaleString('en-US')}
                         </AgenticStatValue>
                     </Stat>
 
                     <SavedStat>
                         <SavedStatLabel>Tokens Saved</SavedStatLabel>
                         <SavedStatValue>
-                            {tokenReduction.amount}
+                            {Number(tokenReduction.amount).toLocaleString('en-US')}
                         </SavedStatValue>
                     </SavedStat>
                 </div>
