@@ -38,7 +38,7 @@ const Title = styled.h1`
 
 const Subtitle = styled.p`
     margin: 0.1rem 0 0 0;
-    font-size: 0.72rem;
+    font-size: 0.75rem;
     color: rgba(255, 255, 255, 0.8);
     line-height: 1.1;
 `;
@@ -85,7 +85,7 @@ const HeaderBtn = styled.button`
     align-items: center;
     gap: 0.35rem;
     padding: 0.38rem 0.72rem;
-    font-size: 0.76rem;
+    font-size: 0.78rem;
     font-weight: 700;
     border-radius: var(--radius-sm);
     cursor: pointer;

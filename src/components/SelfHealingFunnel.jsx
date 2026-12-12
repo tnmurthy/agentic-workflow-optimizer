@@ -89,10 +89,25 @@ const SelfHealingFunnel = ({
         },
     ];
 
-    const centerX = 200;
-    const maxBarW = 350;
-    const rowH = 44;
-    const rowGap = 16;
+    // Layout: labels live in their own columns so small bars (e.g. 1.5% escalation) never collide with text.
+    // viewBox is sized to the card (~620px) so SVG text renders at its true 12-13px, not scaled down.
+    const labelRight = 220;   // right edge of the stage-name column
+    const trackX = 234;       // funnel track start
+    const trackW = 150;       // funnel track width
+    const centerX = trackX + trackW / 2;
+    const noteX = trackX + trackW + 14;
+    const rowH = 48;
+    const rowGap = 12;
+    const wrap = (s, max = 30) => {
+        const words = String(s).split(' ');
+        const lines = [''];
+        words.forEach((w) => {
+            const cur = lines[lines.length - 1];
+            if ((cur + ' ' + w).trim().length > max && cur) lines.push(w);
+            else lines[lines.length - 1] = (cur + ' ' + w).trim();
+        });
+        return lines.slice(0, 3);
+    };
 
     return (
         <Card className="animate-fadeIn">
@@ -105,14 +120,23 @@ const SelfHealingFunnel = ({
             </Header>
 
             <SvgWrap>
-                <svg viewBox="0 0 660 264" width="100%" role="img" aria-label="Cache and Self-Healing Pipeline Funnel">
+                <svg viewBox="0 0 620 242" width="100%" role="img" aria-label="Cache and Self-Healing Pipeline Funnel">
                     {stages.map((st, idx) => {
-                        const y = 18 + idx * (rowH + rowGap);
-                        const w = Math.max(28, (st.pct / 100) * maxBarW);
+                        const y = 10 + idx * (rowH + rowGap);
+                        const w = Math.max(14, (st.pct / 100) * trackW);
                         const x = centerX - w / 2;
+                        const label = st.name;
 
                         return (
                             <g key={st.name}>
+                                <text x={labelRight} y={y + 20} textAnchor="end" fill="#F3F4F6" fontSize="12" fontWeight="700">
+                                    {label}
+                                </text>
+                                <text x={labelRight} y={y + 38} textAnchor="end" fill="#C4B5FD" fontSize="12" fontWeight="600" style={{ fontVariantNumeric: 'tabular-nums' }}>
+                                    {formatNumber(st.count)} reqs/mo
+                                </text>
+
+                                <rect x={trackX} y={y} width={trackW} height={rowH} rx="8" fill="#FFFFFF" fillOpacity="0.03" />
                                 <rect
                                     x={x}
                                     y={y}
@@ -120,38 +144,15 @@ const SelfHealingFunnel = ({
                                     height={rowH}
                                     rx="8"
                                     fill={st.color}
-                                    fillOpacity="0.22"
+                                    fillOpacity="0.3"
                                     stroke={st.color}
                                     strokeWidth="1.5"
                                 />
-                                <text
-                                    x={centerX}
-                                    y={y + 18}
-                                    textAnchor="middle"
-                                    fill="#F3F4F6"
-                                    fontSize="12.5"
-                                    fontWeight="700"
-                                >
-                                    {st.name}
-                                </text>
-                                <text
-                                    x={centerX}
-                                    y={y + 35}
-                                    textAnchor="middle"
-                                    fill="#C4B5FD"
-                                    fontSize="11.5"
-                                    fontWeight="600"
-                                >
-                                    {formatNumber(st.count)} reqs/mo
-                                </text>
-                                <text
-                                    x="392"
-                                    y={y + 26}
-                                    fill="#A7B3C6"
-                                    fontSize="11.5"
-                                    fontWeight="500"
-                                >
-                                    {st.note}
+
+                                <text x={noteX} fill="#A7B3C6" fontSize="12" fontWeight="500">
+                                    {wrap(st.note).map((line, li, arr) => (
+                                        <tspan key={li} x={noteX} y={y + rowH / 2 + 4 + (li - (arr.length - 1) / 2) * 15}>{line}</tspan>
+                                    ))}
                                 </text>
                             </g>
                         );

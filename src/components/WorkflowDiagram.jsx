@@ -1,89 +1,93 @@
 import React from 'react';
-import { ArrowRight, Activity } from 'lucide-react';
+import styled from 'styled-components';
 import { agents, monolithicTokens, agenticTotalTokens } from '../data/workflowData';
 
-const WorkflowDiagram = () => {
-    return (
-        <div className="card animate-fadeIn">
-            <div className="card-header">
-                <h2>Step 2: Workflow Pipeline (Orchestration)</h2>
-                <p>Modular agents working together to process requests efficiently</p>
-            </div>
+/* Responsive pipeline: one column per agent when there is room, wraps cleanly below.
+   Order is conveyed by the STEP n badge, so no connector arrows are left dangling at wrapped row ends. */
+const Pipeline = styled.ol`
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
+    gap: 0.75rem;
+    margin: 0 0 var(--spacing-lg);
+    padding: 0;
+`;
 
-            <div className="card-body">
-                {/* Agent Pipeline */}
-                <div style={{ marginBottom: 'var(--spacing-lg)' }}>
-                    <div style={{
-                        display: 'flex',
-                        alignItems: 'center',
-                        gap: '1rem',
-                        flexWrap: 'wrap',
-                        justifyContent: 'center'
-                    }}>
-                        {agents.map((agent, index) => (
-                            <React.Fragment key={agent.id}>
-                                <div
-                                    className="card"
-                                    style={{
-                                        flex: '0 0 auto',
-                                        minWidth: '200px',
-                                        padding: 'var(--spacing-md)',
-                                        background: `linear-gradient(135deg, ${agent.color}22 0%, ${agent.color}44 100%)`,
-                                        borderLeft: `4px solid ${agent.color}`,
-                                        transition: 'all var(--transition-base)',
-                                        cursor: 'pointer'
-                                    }}
-                                    title={agent.description}
-                                >
-                                    <div className="flex items-center gap-sm mb-sm">
-                                        <Activity size={20} color={agent.color} />
-                                        <h4 style={{ fontSize: '1rem', marginBottom: 0 }}>{agent.name}</h4>
-                                    </div>
-                                    <p style={{ fontSize: '0.875rem', marginBottom: '0.5rem' }}>{agent.role}</p>
-                                    <div className="badge badge-primary" style={{ fontSize: '0.75rem' }}>
-                                        {agent.tokens} tokens
-                                    </div>
-                                </div>
+const Step = styled.li`
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 0.75rem;
+    border: 1px solid var(--glass-border);
+    border-top: 3px solid ${({ $color }) => $color};
+    border-radius: var(--radius-md);
+    background: linear-gradient(180deg, ${({ $color }) => $color}1F 0%, transparent 70%), var(--bg-card);
 
-                                {index < agents.length - 1 && (
-                                    <ArrowRight size={24} style={{ color: 'var(--accent-primary)' }} />
-                                )}
-                            </React.Fragment>
-                        ))}
-                    </div>
-                </div>
+    .step-no {
+        font-size: var(--fs-xs);
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        color: ${({ $color }) => $color};
+    }
+    .step-name { font-size: var(--fs-base); font-weight: 700; color: var(--text-primary); line-height: 1.25; }
+    .step-role { font-size: var(--fs-sm); color: var(--text-secondary); }
+    .step-tokens { margin-top: auto; align-self: flex-start; white-space: nowrap; padding: 0.25rem 0.6rem; font-size: var(--fs-xs); font-variant-numeric: tabular-nums; }
+`;
 
-                {/* Total */}
-                <div style={{
-                    textAlign: 'center',
-                    padding: 'var(--spacing-md)',
-                    background: 'var(--gradient-success)',
-                    borderRadius: 'var(--radius-md)'
-                }}>
-                    <h3 style={{ marginBottom: '0.5rem', color: 'white' }}>Total Pipeline Tokens</h3>
-                    <p style={{ fontSize: '2rem', fontWeight: 'bold', color: 'white', marginBottom: 0 }}>
-                        {agenticTotalTokens} tokens
-                    </p>
-                </div>
+const Compare = styled.dl`
+    margin: var(--spacing-md) 0 0;
+    padding: var(--spacing-md);
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.35rem var(--spacing-md);
+    background: var(--bg-tertiary);
+    border-radius: var(--radius-md);
+    border-left: 4px solid var(--accent-warning);
 
-                {/* Comparison Note */}
-                <div style={{
-                    marginTop: 'var(--spacing-md)',
-                    padding: 'var(--spacing-md)',
-                    background: 'var(--bg-tertiary)',
-                    borderRadius: 'var(--radius-md)',
-                    borderLeft: '4px solid var(--accent-warning)'
-                }}>
-                    <p style={{ marginBottom: 0 }}>
-                        <strong>Monolithic Approach:</strong> {monolithicTokens} tokens per request
-                    </p>
-                    <p style={{ marginBottom: 0, marginTop: '0.5rem' }}>
-                        <strong>Agentic Pipeline:</strong> {agenticTotalTokens} tokens per request
-                    </p>
-                </div>
-            </div>
+    dt { color: var(--text-secondary); }
+    dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+`;
+
+const WorkflowDiagram = () => (
+    <div className="card animate-fadeIn">
+        <div className="card-header">
+            <h2>Workflow Pipeline (Orchestration)</h2>
+            <p>Modular agents working together to process requests efficiently</p>
         </div>
-    );
-};
+
+        <div className="card-body">
+            <Pipeline aria-label="Agent pipeline, in execution order">
+                {agents.map((agent, index) => (
+                    <Step key={agent.id} $color={agent.color} title={agent.description}>
+                        <span className="step-no">STEP {index + 1}</span>
+                        <span className="step-name">{agent.name}</span>
+                        <span className="step-role">{agent.role}</span>
+                        <span className="badge badge-primary step-tokens">{agent.tokens} tokens</span>
+                    </Step>
+                ))}
+            </Pipeline>
+
+            <div style={{
+                textAlign: 'center',
+                padding: 'var(--spacing-md)',
+                background: 'var(--gradient-success)',
+                borderRadius: 'var(--radius-md)'
+            }}>
+                <h3 style={{ marginBottom: '0.25rem', color: 'white', fontSize: 'var(--fs-md)' }}>Total Pipeline Tokens</h3>
+                <p style={{ fontSize: '2rem', fontWeight: 800, color: 'white', marginBottom: 0, fontVariantNumeric: 'tabular-nums' }}>
+                    {agenticTotalTokens} tokens
+                </p>
+            </div>
+
+            <Compare>
+                <dt>Monolithic approach</dt>
+                <dd>{monolithicTokens.toLocaleString('en-US')} tokens / request</dd>
+                <dt>Agentic pipeline</dt>
+                <dd>{agenticTotalTokens.toLocaleString('en-US')} tokens / request</dd>
+            </Compare>
+        </div>
+    </div>
+);
 
 export default WorkflowDiagram;

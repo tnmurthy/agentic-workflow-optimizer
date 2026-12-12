@@ -119,6 +119,17 @@ export const formatCurrency = (amount) => {
     }).format(amount);
 };
 
+/** $2.47M / $306.9K / $9.0K style; use for dashboard tiles where space is tight. */
+export const formatCompactCurrency = (amount) => {
+    if (amount === undefined || amount === null || isNaN(amount)) return '$0';
+    return new Intl.NumberFormat('en-US', {
+        style: 'currency',
+        currency: 'USD',
+        notation: 'compact',
+        maximumFractionDigits: Math.abs(amount) >= 1e6 ? 2 : 1
+    }).format(amount);
+};
+
 export const formatNumber = (num) => {
     if (num === undefined || num === null || isNaN(num)) return '0';
     return new Intl.NumberFormat('en-US').format(num);

@@ -30,7 +30,7 @@ const TokenContainer = styled.div`
     flex-wrap: wrap;
     gap: 4px;
     line-height: 1.6;
-    font-family: 'Inter', monospace; /* Monospace for token feel */
+    font-family: var(--font-mono); /* Monospace for token feel */
     font-size: 0.9rem;
 `;
 
@@ -117,7 +117,7 @@ const analyzeTokens = (text) => {
         } else if (['launch', 'strategy', 'market', 'nebula'].includes(token.toLowerCase())) {
             agent = 'Marketing Agent';
             type = 'Keyword';
-            color = 'rgba(2, 132, 199, 0.15)'; // Blue tint
+            color = 'rgba(129, 140, 248, 0.15)'; // Blue tint
         } else if (['api', 'microservices', 'database', 'migration'].includes(token.toLowerCase())) {
             agent = 'Technical Agent';
             type = 'Technical Term';
@@ -163,7 +163,7 @@ const PromptBreakdown = ({ text }) => {
 
             <Legend>
                 <LegendItem $color="rgba(239, 68, 68, 0.15)"><span></span> Legal</LegendItem>
-                <LegendItem $color="rgba(2, 132, 199, 0.15)"><span></span> Marketing</LegendItem>
+                <LegendItem $color="rgba(129, 140, 248, 0.15)"><span></span> Marketing</LegendItem>
                 <LegendItem $color="rgba(16, 185, 129, 0.15)"><span></span> Technical</LegendItem>
             </Legend>
         </Container>

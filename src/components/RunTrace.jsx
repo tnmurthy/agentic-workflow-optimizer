@@ -47,7 +47,7 @@ const TraceCard = styled.div`
         .fail { background: var(--accent-danger); }
 
         .trace-id {
-            font-family: monospace;
+            font-family: var(--font-mono);
             font-size: 0.75rem;
             opacity: 0.5;
         }

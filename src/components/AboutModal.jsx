@@ -430,7 +430,7 @@ setCached(key, value)
                 <FlowStep key={s.step}>
                     <StepBadge>{s.step}</StepBadge>
                     <div>
-                        <strong style={{ color: 'var(--accent-primary)', fontFamily: 'monospace' }}>{s.name}</strong>
+                        <strong style={{ color: 'var(--accent-primary)', fontFamily: 'var(--font-mono)' }}>{s.name}</strong>
                         <span style={{ color: 'var(--text-secondary)' }}> — {s.desc}</span>
                     </div>
                 </FlowStep>

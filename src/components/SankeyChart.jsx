@@ -13,7 +13,7 @@ const ChartWrapper = styled.div`
 
 const StyledSvg = styled.svg`
     width: 100%;
-    max-height: 310px;
+    max-height: none;
     height: auto;
     display: block;
     user-select: none;
@@ -47,7 +47,7 @@ const TooltipBox = styled.div`
     }
 `;
 
-const VIEWBOX_WIDTH = 960;
+const VIEWBOX_WIDTH = 680; // ≈ card width, so SVG text renders near its true size
 const NODE_WIDTH = 14;
 const PADDING_X = 24;
 const PADDING_Y = 24;
@@ -62,6 +62,7 @@ const SankeyChart = ({
     nodes = [],
     links = [],
     height = 380,
+    viewBoxWidth = VIEWBOX_WIDTH,
     formatValue = (val) => Number(val).toLocaleString(),
     ariaLabel = 'Sankey flow diagram',
 }) => {
@@ -122,7 +123,7 @@ const SankeyChart = ({
             columns.get(n.column).push(n);
         });
 
-        const usableWidth = VIEWBOX_WIDTH - PADDING_X * 2 - NODE_WIDTH;
+        const usableWidth = viewBoxWidth - PADDING_X * 2 - NODE_WIDTH;
         const colStep = maxCol > 0 ? usableWidth / maxCol : 0;
         const usableHeight = height - PADDING_Y * 2;
 
@@ -229,7 +230,7 @@ const SankeyChart = ({
                     value: val,
                     color: l.color || src.color || '#818CF8',
                     path,
-                    midXPercent: (((x0 + x1) / 2) / VIEWBOX_WIDTH) * 100,
+                    midXPercent: (((x0 + x1) / 2) / viewBoxWidth) * 100,
                     midYPercent: (((y0Top + y0Bottom + y1Top + y1Bottom) / 4) / height) * 100,
                 };
             })
@@ -240,7 +241,7 @@ const SankeyChart = ({
             laidOutLinks,
             maxCol,
         };
-    }, [nodes, links, height]);
+    }, [nodes, links, height, viewBoxWidth]);
 
     const activeLink =
         hoveredLinkIdx !== null
@@ -250,7 +251,7 @@ const SankeyChart = ({
     return (
         <ChartWrapper data-testid="sankey-chart">
             <StyledSvg
-                viewBox={`0 0 ${VIEWBOX_WIDTH} ${height}`}
+                viewBox={`0 0 ${viewBoxWidth} ${height}`}
                 role="img"
                 aria-label={ariaLabel}
             >
@@ -304,9 +305,12 @@ const SankeyChart = ({
                 <g>
                     {layout.laidOutNodes.map((node) => {
                         const isLastCol = node.column === layout.maxCol && layout.maxCol > 0;
-                        const labelX = isLastCol ? node.x - 10 : node.x + node.width + 10;
+                        // With 4+ columns the last column's inside-left label collides with the previous column's labels,
+                        // so it sits above its node instead.
+                        const labelAbove = isLastCol && layout.maxCol >= 3;
+                        const labelX = isLastCol ? (labelAbove ? node.x + node.width : node.x - 10) : node.x + node.width + 10;
                         const textAnchor = isLastCol ? 'end' : 'start';
-                        const centerY = node.y + node.height / 2;
+                        const centerY = labelAbove ? Math.max(node.y - 20, 22) : node.y + node.height / 2;
                         const isNodeActive = hoveredNodeId === node.id;
 
                         return (
@@ -331,9 +335,9 @@ const SankeyChart = ({
                                     y={node.sublabel ? centerY - 5 : centerY + 4}
                                     textAnchor={textAnchor}
                                     fill="#F3F4F6"
-                                    fontSize="12"
+                                    fontSize="12.5"
                                     fontWeight="600"
-                                    fontFamily="Inter, system-ui, sans-serif"
+                                    fontFamily="Inter Variable, Inter, system-ui, sans-serif"
                                     style={{
                                         paintOrder: 'stroke',
                                         stroke: 'rgba(7, 6, 20, 0.9)',
@@ -349,9 +353,9 @@ const SankeyChart = ({
                                         y={centerY + 11}
                                         textAnchor={textAnchor}
                                         fill="#A7B3C6"
-                                        fontSize="11"
+                                        fontSize="11.5"
                                         fontWeight="500"
-                                        fontFamily="Inter, system-ui, sans-serif"
+                                        fontFamily="Inter Variable, Inter, system-ui, sans-serif"
                                         style={{
                                             paintOrder: 'stroke',
                                             stroke: 'rgba(7, 6, 20, 0.9)',

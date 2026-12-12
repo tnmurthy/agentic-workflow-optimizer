@@ -134,7 +134,7 @@ const DiagramContainer = styled.div`
     
     .node .label {
         color: var(--text-primary);
-        font-family: 'Inter', sans-serif;
+        font-family: var(--font-sans);
     }
 
     .edgePath .path {
@@ -143,7 +143,7 @@ const DiagramContainer = styled.div`
     }
 
     .cluster rect {
-        fill: rgba(2, 132, 199, 0.05);
+        fill: rgba(129, 140, 248, 0.05);
         stroke: var(--accent-primary);
         stroke-dasharray: 4;
     }
@@ -192,7 +192,7 @@ flowchart TB
                 secondaryColor: '#F8FAFC',
                 tertiaryColor: '#FFFFFF',
             },
-            fontFamily: 'Inter'
+            fontFamily: 'Inter Variable, Inter, system-ui, sans-serif'
         });
 
         const renderChart = async () => {
@@ -246,7 +246,7 @@ flowchart TB
                 </LogicCard>
 
                 <LogicCard>
-                    <div className="icon-wrapper" style={{ background: 'rgba(2, 132, 199, 0.1)', color: 'var(--accent-primary)' }}>
+                    <div className="icon-wrapper" style={{ background: 'rgba(129, 140, 248, 0.1)', color: 'var(--accent-primary)' }}>
                         <GitBranch size={24} />
                     </div>
                     <h4>The Method (Process)</h4>

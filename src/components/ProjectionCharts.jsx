@@ -29,7 +29,7 @@ ChartJS.register(
     Filler
 );
 
-ChartJS.defaults.font.family = "'Inter', system-ui, -apple-system, sans-serif";
+ChartJS.defaults.font.family = "'Inter Variable', 'Inter', system-ui, -apple-system, sans-serif";
 
 const commonCardStyles = css`
     padding: var(--spacing-md);

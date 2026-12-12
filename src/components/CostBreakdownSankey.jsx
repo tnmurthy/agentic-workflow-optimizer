@@ -69,7 +69,7 @@ const StatCard = styled.div`
     text-align: center;
 
     .label {
-        font-size: 0.72rem;
+        font-size: 0.75rem;
         color: var(--text-secondary);
         text-transform: uppercase;
         letter-spacing: 0.5px;
@@ -86,7 +86,7 @@ const StatCard = styled.div`
     }
 
     .subtext {
-        font-size: 0.72rem;
+        font-size: 0.75rem;
         color: var(--text-secondary);
         margin-top: 0.15rem;
     }
